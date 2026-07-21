@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BriefIQ — Owner Dashboard</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23111111%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Georgia,serif%27 font-weight=%27bold%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27%23FF4D00%27%3E⚙%3C/text%3E%3C/svg%3E">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("briefiq_theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"))}catch(e){}</script>
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="css/redesign-skin.css">
+<style>
+.adm-layout{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start;margin-top:22px}
+@media(max-width:900px){.adm-layout{grid-template-columns:1fr}}
+.adm-nav{position:sticky;top:80px;display:flex;flex-direction:column;gap:4px}
+.adm-nav button{text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:10px 14px;color:var(--bone-dim);font-family:var(--sans);font-size:13.5px;cursor:pointer}
+.adm-nav button:hover{border-color:var(--line);color:var(--bone)}
+.adm-nav button.on{background:var(--ink2);border-color:var(--line);color:var(--lime);font-weight:700}
+.adm-nav .grp{font-family:var(--mono);font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin:14px 6px 4px}
+.adm-panel{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:26px;min-height:400px}
+.adm-panel h2{font-family:var(--serif);font-size:24px;margin-bottom:6px}
+.adm-panel .sub{color:var(--mute);font-size:13px;margin-bottom:20px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{font-family:var(--serif);font-size:30px;display:block}
+.stat span{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin:10px 0 4px}
+.bars div{flex:1;background:var(--lime);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.bars-x{display:flex;gap:4px;font-family:var(--mono);font-size:8px;color:var(--mute)}
+.bars-x span{flex:1;text-align:center;overflow:hidden}
+.row-item{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.row-item .meta{font-family:var(--mono);font-size:10px;color:var(--mute);margin-top:4px}
+.row-item .acts{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.adm-form{border:1px dashed var(--line);border-radius:12px;padding:16px;margin-top:18px}
+.adm-form h4{font-family:var(--serif);font-size:16px;margin-bottom:12px}
+.adm-form input,.adm-form textarea,.adm-form select{width:100%;margin-bottom:10px}
+.adm-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){.adm-2{grid-template-columns:1fr}}
+.lock-wrap{max-width:420px;margin:12vh auto;text-align:center}
+.lock-wrap .panel{padding:34px}
+.status-pill{font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:100px;border:1px solid var(--line)}
+.status-draft{color:var(--mute)} .status-testing{color:var(--amber);border-color:var(--amber)}
+.status-approved{color:var(--lime);border-color:var(--lime)} .status-live{background:var(--green);color:#fff;border-color:var(--green)}
+.output-view{background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px;white-space:pre-wrap;font-family:var(--mono);font-size:11px;max-height:60vh;overflow:auto;margin-top:14px}
+.ws-banner{border:1px solid var(--orange);border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:13px;color:var(--bone-dim)}
+.ws-banner b{color:var(--orange)}
+</style>
+</head>
+<body>
+<noscript><div style="padding:40px;text-align:center;font-family:sans-serif">The Owner Dashboard needs JavaScript.</div></noscript>
+
+<div class="topbar"><div class="wrap">
+  <div class="logo" data-brand="logo" onclick="location.href='index.html'"></div>
+  <div class="topbtns">
+    <button class="btn" onclick="location.href='app.html'">← Studio</button>
+    <button class="btn" data-theme-toggle title="Toggle light/dark mode">☾ Dark</button>
+    <button class="btn" id="btnLock" style="display:none">Lock &amp; exit</button>
+  </div>
+</div></div>
+
+<!-- LOCK SCREEN -->
+<div class="wrap lock-wrap" id="lockScreen" style="display:none">
+  <div class="panel">
+    <div class="panel-head"><h2 id="lockTitle">Owner access</h2><p id="lockSub">This area is for the BriefIQ owner only.</p></div>
+    <div class="panel-body">
+      <div class="fld"><label id="lockLabel">Passcode</label><input type="password" id="lockPass" placeholder="••••••••"></div>
+      <div class="fld" id="lockConfirmWrap" style="display:none"><label>Confirm passcode</label><input type="password" id="lockPass2" placeholder="••••••••"></div>
+      <button class="analyse-btn" id="btnUnlock">Unlock</button>
+      <p style="margin-top:14px;font-size:11.5px;color:var(--mute)">Client-side gate: keeps the owner workspace separate from the customer experience. For multi-user production, move the gate to a server — the data schema is already backend-shaped.</p>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="wrap" id="dash" style="display:none">
+  <div class="hero" style="padding:34px 0 6px">
+    <div class="kicker">BriefIQ Admin — private workspace</div>
+    <h1 style="font-size:clamp(28px,4vw,44px)">Owner <em>Dashboard</em></h1>
+  </div>
+  <div class="ws-banner" id="wsBanner"></div>
+
+  <div class="adm-layout">
+    <div class="adm-nav" id="admNav">
+      <div class="grp">Monitor</div>
+      <button data-tab="overview" class="on">📊 Overview &amp; Usage</button>
+      <button data-tab="projects">🗂 All Projects</button>
+      <button data-tab="outputs">📄 Review Outputs</button>
+      <button data-tab="favs">★ Favourites</button>
+      <div class="grp">Intelligence</div>
+      <button data-tab="refs">🔗 Reference Library</button>
+      <button data-tab="frameworks">🧭 Frameworks</button>
+      <button data-tab="models">📐 Strategic Models</button>
+      <button data-tab="sources">🔬 Research Sources</button>
+      <div class="grp">AI Control</div>
+      <button data-tab="ai">🤖 AI Instructions</button>
+      <button data-tab="prompts">📝 Prompt Templates</button>
+      <div class="grp">Business</div>
+      <button data-tab="pricing">💳 Pricing &amp; Subscriptions</button>
+      <button data-tab="users">👥 Users &amp; Permissions</button>
+      <div class="grp">Operations</div>
+      <button data-tab="flags">🚀 Feature Releases</button>
+      <button data-tab="notes">🗒 Internal Notes</button>
+    </div>
+    <div class="adm-panel" id="admPanel"></div>
+  </div>
+</div>
+
+<div class="footer"><div class="wrap">BRIEFIQ ADMIN — OWNER WORKSPACE · NOT LINKED FROM THE PUBLIC PLATFORM</div></div>
+<div class="toast" id="toast">Done</div>
+
+<script src="js/doodle-trail.js"></script>
+<script src="js/owner.js"></script>
+<script src="js/brand-config.js"></script>
+<script>
+/* ---------- shared helpers (Store mirrors app.js, read-only + delete) ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+const Store={
+  KEY:"briefiq_db_v2",
+  db(){try{return JSON.parse(localStorage.getItem(this.KEY))||{users:[],projects:[]}}catch(e){return{users:[],projects:[]}}},
+  list(){return this.db().projects||[]},
+  get(id){return this.list().find(p=>p.id===id)},
+  del(id){const db=this.db();db.projects=db.projects.filter(p=>p.id!==id);localStorage.setItem(this.KEY,JSON.stringify(db))}
+};
+const K=OwnerStore.KEYS;
+const readL=(k,f)=>OwnerStore.read(k,f), writeL=(k,v)=>OwnerStore.write(k,v);
+const uid=()=> "x_"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- lock flow ---------- */
+async function initGate(){
+  if(Owner.isUnlocked()){showDash();return}
+  $("lockScreen").style.display="block";
+  if(!Owner.exists()){
+    $("lockTitle").textContent="Set your owner passcode";
+    $("lockSub").textContent="First time here. Choose the passcode that will protect the Admin workspace on this browser/deployment.";
+    $("lockLabel").textContent="New passcode";
+    $("lockConfirmWrap").style.display="block";
+    $("btnUnlock").textContent="Create owner access";
+  }
+  $("btnUnlock").addEventListener("click",tryUnlock);
+  $("lockPass").addEventListener("keydown",e=>{if(e.key==="Enter")tryUnlock()});
+  ($("lockPass2")||{}).addEventListener?.("keydown",e=>{if(e.key==="Enter")tryUnlock()});
+}
+async function tryUnlock(){
+  const p=$("lockPass").value;
+  if(!p){toast("Enter a passcode");return}
+  if(!Owner.exists()){
+    if(p.length<4){toast("Use at least 4 characters");return}
+    if(p!==$("lockPass2").value){toast("Passcodes don't match");return}
+    await Owner.setup(p); Workspace.set("admin"); showDash(); toast("Owner access created");
+  }else{
+    if(await Owner.unlock(p)){showDash();toast("Welcome back")}
+    else toast("Wrong passcode");
+  }
+}
+function showDash(){
+  $("lockScreen").style.display="none";$("dash").style.display="block";$("btnLock").style.display="";
+  Features.seed();
+  renderWsBanner(); openTab("overview");
+}
+$("btnLock").addEventListener("click",()=>{Owner.lock();location.href="index.html"});
+
+function renderWsBanner(){
+  const ws=Workspace.get();
+  $("wsBanner").innerHTML=ws==="admin"
+    ?`Workspace: <b>BriefIQ Admin</b> — experimental &amp; testing features are active for you in the Studio. Customers on the User Platform only see features pushed <b>live</b>. <button class="btn small" onclick="Workspace.set('user');renderWsBanner();toast('Switched to User Platform view')">Switch to User Platform view</button>`
+    :`Workspace: <b style="color:var(--lime)">BriefIQ User Platform</b> — you are seeing exactly what customers see (live features only). <button class="btn small" onclick="Workspace.set('admin');renderWsBanner();toast('Switched to Admin workspace')">Switch back to Admin</button>`;
+}
+
+/* ---------- tab router ---------- */
+const TABS={};
+document.querySelectorAll("#admNav button").forEach(b=>b.addEventListener("click",()=>openTab(b.dataset.tab)));
+function openTab(id){
+  document.querySelectorAll("#admNav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));
+  $("admPanel").innerHTML="";
+  TABS[id]();
+}
+
+/* ---------- generic CRUD list renderer ---------- */
+function crudList({title,sub,storeKey,fields,itemTitle,itemMeta,extra}){
+  const items=readL(storeKey,[]);
+  let html=`<h2>${title}</h2><div class="sub">${sub}</div>`;
+  html+=items.length?items.map((it,i)=>`<div class="row-item"><div><b>${esc(itemTitle(it))}</b><div class="meta">${itemMeta?esc(itemMeta(it)):""}</div>${it.desc||it.note||it.why?`<div style="font-size:12.5px;color:var(--bone-dim);margin-top:6px">${esc(it.desc||it.note||it.why)}</div>`:""}</div>
+    <div class="acts"><button class="btn small" onclick="crudEdit('${storeKey}',${i})">Edit</button><button class="btn small" onclick="crudDel('${storeKey}',${i})">✕</button></div></div>`).join("")
+    :`<p style="color:var(--mute)">Nothing here yet — add the first one below.</p>`;
+  html+=`<div class="adm-form"><h4 id="formTitle">Add new</h4>${fields.map(f=>f.type==="textarea"
+    ?`<div class="fld"><label>${f.label}</label><textarea id="fx_${f.id}" placeholder="${f.ph||""}" style="min-height:${f.h||70}px"></textarea></div>`
+    :`<div class="fld"><label>${f.label}</label><input type="text" id="fx_${f.id}" placeholder="${f.ph||""}"></div>`).join("")}
+    <input type="hidden" id="fx__idx" value="-1">
+    <button class="btn primary" onclick="crudSave('${storeKey}')">Save</button>
+    <button class="btn" onclick="crudReset()" style="margin-left:8px">Clear</button></div>${extra||""}`;
+  $("admPanel").innerHTML=html;
+  window.__crudFields=fields;
+}
+function crudSave(storeKey){
+  const fields=window.__crudFields;
+  const it={};let any=false;
+  fields.forEach(f=>{const v=$("fx_"+f.id).value.trim();it[f.id]=v;if(v)any=true});
+  if(!any){toast("Fill in something first");return}
+  const list=readL(storeKey,[]);
+  const idx=parseInt($("fx__idx").value,10);
+  if(idx>=0){list[idx]=Object.assign(list[idx],it)}else{it.id=uid();it.at=new Date().toISOString();list.push(it)}
+  writeL(storeKey,list);toast("Saved");
+  document.querySelector("#admNav button.on").click();
+}
+function crudEdit(storeKey,i){
+  const it=readL(storeKey,[])[i];if(!it)return;
+  window.__crudFields.forEach(f=>{$("fx_"+f.id).value=it[f.id]||""});
+  $("fx__idx").value=i;$("formTitle").textContent="Edit";
+  $("admPanel").scrollIntoView({behavior:"smooth",block:"end"});
+}
+function crudDel(storeKey,i){
+  const list=readL(storeKey,[]);list.splice(i,1);writeL(storeKey,list);toast("Deleted");
+  document.querySelector("#admNav button.on").click();
+}
+function crudReset(){window.__crudFields.forEach(f=>$("fx_"+f.id).value="");$("fx__idx").value="-1";$("formTitle").textContent="Add new"}
+
+/* ================= TABS ================= */
+
+/* --- Overview & Usage --- */
+TABS.overview=()=>{
+  const projects=Store.list();
+  const analyses=Usage.count("analysis"), exports=Usage.count("export");
+  const byMode=Usage.byKey("analysis","mode"), byModel=Usage.byKey("analysis","model"), byMarket=Usage.byKey("analysis","market");
+  const days=Usage.byDay(14); const max=Math.max(1,...Object.values(days));
+  const kvTable=(m,label)=>{const e=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8);
+    return e.length?`<b style="font-family:var(--serif);font-size:15px">${label}</b><div class="kv" style="margin:8px 0 18px">${e.map(([k,v])=>`<div class="k">${esc(k)}</div><div class="v">${v}</div>`).join("")}</div>`:""};
+  $("admPanel").innerHTML=`<h2>Overview &amp; Usage Statistics</h2>
+  <div class="sub">Everything that happens in the Studio is logged locally (schema mirrors an analytics backend).</div>
+  <div class="stat-grid">
+    <div class="stat"><b>${analyses}</b><span>Analyses run</span></div>
+    <div class="stat"><b>${projects.length}</b><span>Saved projects</span></div>
+    <div class="stat"><b>${exports}</b><span>Exports</span></div>
+    <div class="stat"><b>${readL(K.favs,[]).length}</b><span>Favourites</span></div>
+    <div class="stat"><b>${readL(K.refs,[]).length}</b><span>Owner references</span></div>
+    <div class="stat"><b>${Features.all().filter(f=>f.status==="live").length}/${Features.all().length}</b><span>Features live</span></div>
+  </div>
+  <b style="font-family:var(--serif);font-size:15px">Analyses — last 14 days</b>
+  <div class="bars">${Object.values(days).map(v=>`<div style="height:${Math.round(v/max*100)}%" title="${v}"></div>`).join("")}</div>
+  <div class="bars-x">${Object.keys(days).map(d=>`<span>${d.slice(8)}</span>`).join("")}</div>
+  <div style="height:18px"></div>
+  ${kvTable(byMode,"By output mode")}${kvTable(byModel,"By engine / model")}${kvTable(byMarket,"By market")}
+  ${analyses===0?'<p style="color:var(--mute);font-size:12.5px">No usage logged yet — run an analysis in the Studio and it appears here.</p>':""}`;
+};
+
+/* --- All Projects --- */
+TABS.projects=()=>{
+  const list=Store.list();
+  const favs=readL(K.favs,[]);
+  $("admPanel").innerHTML=`<h2>All Projects</h2><div class="sub">Every project saved on this deployment. Open re-runs it in the Studio; Review shows the raw generated output.</div>`
+  +(list.length?list.map(p=>{const fav=favs.some(f=>f.projectId===p.id);
+    return `<div class="row-item"><div><b>${esc(p.title||"Untitled")}</b>
+    <div class="meta">${new Date(p.updatedAt||p.createdAt).toLocaleString()} · user ${esc(p.userId||"—")} · quality ${p.analysis?.quality??"–"} · ${(p.savedTerritories||[]).length} territories · ${(p.exportHistory||[]).length} exports</div></div>
+    <div class="acts">
+      <button class="btn small" onclick="toggleFav('${p.id}')">${fav?"★ Unfavourite":"☆ Favourite"}</button>
+      <button class="btn small" onclick="viewOutput('${p.id}')">Review</button>
+      <button class="btn small" onclick="location.href='app.html?project=${p.id}'">Open ↗</button>
+      <button class="btn small" onclick="if(confirm('Delete this project?')){Store.del('${p.id}');openTab('projects')}">✕</button>
+    </div></div>`}).join("")
+  :'<p style="color:var(--mute)">No saved projects yet.</p>');
+};
+function toggleFav(pid){
+  const p=Store.get(pid);if(!p)return;
+  let favs=readL(K.favs,[]);
+  if(favs.some(f=>f.projectId===pid))favs=favs.filter(f=>f.projectId!==pid);
+  else favs.push({projectId:pid,title:p.title,note:"",at:new Date().toISOString()});
+  writeL(K.favs,favs);openTab("projects");
+}
+function viewOutput(pid){openTab("outputs");setTimeout(()=>{const s=$("outPick");if(s){s.value=pid;s.dispatchEvent(new Event("change"))}},0)}
+
+/* --- Review Outputs --- */
+TABS.outputs=()=>{
+  const list=Store.list();
+  $("admPanel").innerHTML=`<h2>Review Generated Outputs</h2><div class="sub">Inspect exactly what the engine (or a connected model) produced for any saved project.</div>
+  <div class="fld"><label>Project</label><select id="outPick"><option value="">— choose a project —</option>${list.map(p=>`<option value="${p.id}">${esc(p.title||"Untitled")} · ${new Date(p.updatedAt||p.createdAt).toLocaleDateString()}</option>`).join("")}</select></div>
+  <div id="outBody"></div>`;
+  $("outPick").addEventListener("change",e=>{
+    const p=Store.get(e.target.value);
+    if(!p){$("outBody").innerHTML="";return}
+    let body="";
+    if(p.fullText)body+=`<div class="output-view">${esc(p.fullText)}</div>`;
+    if(p.aiResults)body+=`<div class="output-view">${esc(JSON.stringify(p.aiResults,null,2))}</div>`;
+    if(p.agentReview)body+=`<div class="output-view">${esc(JSON.stringify(p.agentReview,null,2))}</div>`;
+    if(!body)body=`<p style="color:var(--mute);margin-top:12px">This project has inputs only (saved before output capture). Open it in the Studio to regenerate.</p>`;
+    $("outBody").innerHTML=body;
+  });
+};
+
+/* --- Favourites --- */
+TABS.favs=()=>{
+  const favs=readL(K.favs,[]);
+  $("admPanel").innerHTML=`<h2>Favourite Analyses</h2><div class="sub">Your curated shortlist — the analyses worth keeping, with your own notes.</div>`
+  +(favs.length?favs.map((f,i)=>`<div class="row-item"><div><b>${esc(f.title||"Untitled")}</b><div class="meta">Saved ${new Date(f.at).toLocaleString()}</div>
+    <div class="fld" style="margin-top:8px"><input type="text" value="${esc(f.note||"")}" placeholder="Why this one matters…" onchange="favNote(${i},this.value)"></div></div>
+    <div class="acts"><button class="btn small" onclick="location.href='app.html?project=${f.projectId}'">Open ↗</button>
+    <button class="btn small" onclick="favDel(${i})">✕</button></div></div>`).join("")
+  :'<p style="color:var(--mute)">No favourites yet — star projects from the All Projects tab.</p>');
+};
+function favNote(i,v){const favs=readL(K.favs,[]);if(favs[i]){favs[i].note=v;writeL(K.favs,favs);toast("Note saved")}}
+function favDel(i){const favs=readL(K.favs,[]);favs.splice(i,1);writeL(K.favs,favs);openTab("favs")}
+
+/* --- Reference Library --- */
+TABS.refs=()=>crudList({
+  title:"Reference Library",sub:"Case studies and inspiration you add here are merged into the engine's reference pool — they appear in Similar Work, References &amp; Inspiration, and evidence across every analysis (matched by tags).",
+  storeKey:K.refs,
+  itemTitle:it=>`${it.t} — ${it.b} (${it.y||"n.d."})`,
+  itemMeta:it=>`${it.src||"Owner library"} · tags: ${it.tags||"—"}`,
+  fields:[
+    {id:"t",label:"Campaign / project title",ph:"e.g. The Breakaway"},
+    {id:"b",label:"Brand",ph:"e.g. Decathlon"},
+    {id:"y",label:"Year",ph:"2023"},
+    {id:"src",label:"Source",ph:"Cannes Lions / WARC / The Dieline…"},
+    {id:"tags",label:"Tags (comma-separated — how the engine matches it)",ph:"community, participation, social-challenge, packaging"},
+    {id:"why",label:"Why it matters",type:"textarea",ph:"What the work did and why it worked"},
+    {id:"take",label:"Key takeaway",ph:"The transferable lesson"},
+    {id:"url",label:"Link (optional — otherwise a pinned search is generated)",ph:"https://…"}
+  ],
+  extra:`<p style="margin-top:14px;font-size:12px;color:var(--mute)">Available engine tags include: packaging, participation, promo, effectiveness, utility, pr-stunt, proof, symbol, social-tension, emotion, truth, human-insight, film, behaviour-change, community, local-pride, africa, culture, ugc, tiktok, fintech, identity, science, distinctive-assets, challenger, positioning…</p>`
+});
+
+/* --- Frameworks --- */
+TABS.frameworks=()=>crudList({
+  title:"Strategic Frameworks",sub:"Custom territories become first-class strategic frameworks in the engine — they appear at the top of Strategic Territories in every new analysis.",
+  storeKey:K.frameworks,
+  itemTitle:it=>it.name,itemMeta:it=>`style: ${it.style||"custom"}`,
+  fields:[
+    {id:"name",label:"Framework / territory name",ph:"e.g. The Quiet Flex"},
+    {id:"core",label:"Core thought",type:"textarea",ph:"The single organising idea"},
+    {id:"why",label:"Why it works",type:"textarea"},
+    {id:"rel",label:"Audience relevance",type:"textarea"},
+    {id:"dir",label:"Campaign direction",type:"textarea"},
+    {id:"risk",label:"Risks",type:"textarea"}
+  ]
+});
+
+/* --- Strategic Models --- */
+TABS.models=()=>crudList({
+  title:"Strategic Models",sub:"Named models (JTBD, Category Entry Points, EAST, your own) that connected AI models are instructed to apply where relevant. Injected into every AI prompt.",
+  storeKey:K.models,
+  itemTitle:it=>it.name,itemMeta:it=>it.at?new Date(it.at).toLocaleDateString():"",
+  fields:[
+    {id:"name",label:"Model name",ph:"e.g. Category Entry Points (Ehrenberg-Bass)"},
+    {id:"desc",label:"How to apply it",type:"textarea",ph:"When and how the analysis should use this model"}
+  ]
+});
+
+/* --- Research Sources --- */
+TABS.sources=()=>crudList({
+  title:"Research &amp; Inspiration Sources",sub:"Sources connected AI models are told to draw on and cite — research bodies, report libraries, inspiration platforms. Injected into every AI prompt.",
+  storeKey:K.sources,
+  itemTitle:it=>it.name,itemMeta:it=>it.url||"",
+  fields:[
+    {id:"name",label:"Source name",ph:"e.g. GSMA Mobile Economy Africa"},
+    {id:"url",label:"URL (optional)",ph:"https://…"},
+    {id:"note",label:"What it's good for",ph:"Mobile money penetration data by market"}
+  ]
+});
+
+/* --- AI Instructions --- */
+TABS.ai=()=>{
+  const ai=readL(K.ai,{});
+  $("admPanel").innerHTML=`<h2>AI Instructions</h2>
+  <div class="sub">Owner-level instructions appended to <b>every</b> prompt BriefIQ sends — all providers, Manual Mode included. Use it to set house style, banned phrases, extra standards, market emphasis.</div>
+  <div class="fld"><label>Extra instructions</label><textarea id="aiInstr" style="min-height:180px" placeholder="e.g. Always propose at least one idea executable under $5k. Never recommend celebrity endorsements without a risk note. Write taglines in English + Swahili for Kenyan briefs.">${esc(ai.instructions||"")}</textarea></div>
+  <button class="btn primary" onclick="writeL(K.ai,{instructions:$('aiInstr').value.trim()});toast('AI instructions saved — applied to every future prompt')">Save instructions</button>
+  <div style="height:22px"></div>
+  <b style="font-family:var(--serif);font-size:15px">Current injection preview</b>
+  <div class="output-view" style="max-height:220px">${esc((typeof adminPromptExtras==="function"?adminPromptExtras():"").trim()||"— nothing injected yet —")}</div>`;
+};
+
+/* --- Prompt Templates --- */
+TABS.prompts=()=>crudList({
+  title:"Custom Prompt Templates",sub:"Your own reusable prompts — copy one and use it in any AI tool, or paste onto the master prompt in Manual Mode.",
+  storeKey:K.prompts,
+  itemTitle:it=>it.name,itemMeta:it=>`${(it.text||"").length.toLocaleString()} chars`,
+  fields:[
+    {id:"name",label:"Template name",ph:"e.g. Naming sprint — 30 names + rationale"},
+    {id:"text",label:"Prompt text",type:"textarea",h:160,ph:"The full prompt…"}
+  ],
+  extra:`<div style="margin-top:14px" id="tplCopy"></div>`
+}) || renderTplCopy();
+function renderTplCopy(){
+  const list=readL(K.prompts,[]);
+  if(!list.length)return;
+  $("tplCopy").innerHTML=`<b style="font-family:var(--serif);font-size:15px">Quick copy</b><div style="margin-top:8px">${list.map((t,i)=>`<button class="btn small" style="margin:0 6px 6px 0" onclick="navigator.clipboard.writeText(readL(K.prompts,[])[${i}].text).then(()=>toast('Template copied'))">⧉ ${esc(t.name)}</button>`).join("")}</div>`;
+}
+
+/* --- Pricing & Subscriptions --- */
+TABS.pricing=()=>{
+  const cfg=readL(K.pricing,{plans:[
+    {plan:"Free",amount:"$0",per:"forever",hot:false,badge:"",cta:"Start free",features:["Built-in strategy engine (offline)","3 analyses per month","Manual Mode — copy prompt to any AI","Brief quality score + red flags","Local project saving"]},
+    {plan:"Pro",amount:"$19",per:"/month",hot:true,badge:"Most popular",cta:"Go Pro",features:["Unlimited analyses, all 11 output modes","Bring-your-own API keys (ChatGPT, Claude, Gemini)","Model comparison mode","Multi-Agent Agency Room","Full reference library + evidence links","Export: reports, prompts, deck outlines"]},
+    {plan:"Studio",amount:"$79",per:"/month",hot:false,badge:"",cta:"Talk to us",features:["Everything in Pro","5 team seats + shared project library","Managed AI credits (no keys needed)","White-label PDF reports for clients","Custom market packs","Priority support"]}
+  ]});
+  $("admPanel").innerHTML=`<h2>Pricing Plans &amp; Subscriptions</h2>
+  <div class="sub">Edit the public pricing here — the landing page renders these plans. Assign subscriptions per user in Users &amp; Permissions.</div>
+  <div id="planList">${cfg.plans.map((p,i)=>`<div class="row-item"><div style="flex:1">
+    <div class="adm-2">
+      <div class="fld"><label>Plan name</label><input value="${esc(p.plan)}" onchange="planSet(${i},'plan',this.value)"></div>
+      <div class="fld"><label>Price</label><input value="${esc(p.amount)}" onchange="planSet(${i},'amount',this.value)"></div>
+      <div class="fld"><label>Per</label><input value="${esc(p.per||"")}" onchange="planSet(${i},'per',this.value)"></div>
+      <div class="fld"><label>Badge</label><input value="${esc(p.badge||"")}" onchange="planSet(${i},'badge',this.value)"></div>
+      <div class="fld"><label>CTA label</label><input value="${esc(p.cta||"")}" onchange="planSet(${i},'cta',this.value)"></div>
+      <div class="fld"><label>Highlighted?</label><select onchange="planSet(${i},'hot',this.value==='yes')"><option value="no"${p.hot?"":" selected"}>No</option><option value="yes"${p.hot?" selected":""}>Yes</option></select></div>
+    </div>
+    <div class="fld"><label>Features (one per line)</label><textarea style="min-height:110px" onchange="planSet(${i},'features',this.value.split('\\n').map(s=>s.trim()).filter(Boolean))">${esc((p.features||[]).join("\n"))}</textarea></div>
+    </div><div class="acts"><button class="btn small" onclick="planDel(${i})">✕ Remove plan</button></div></div>`).join("")}</div>
+  <button class="btn" onclick="planAdd()">＋ Add plan</button>
+  <p style="margin-top:14px;font-size:12px;color:var(--mute)">Changes save instantly and go live on the landing page. Checkout/payments need a billing provider (Stripe/Paddle) server-side — plan enforcement hooks are in place per user.</p>`;
+};
+function planCfg(){return readL(K.pricing,{plans:[]})}
+function planSet(i,k,v){const c=planCfg();c.plans[i][k]=v;writeL(K.pricing,c);toast("Pricing updated — live on landing page")}
+function planDel(i){const c=planCfg();c.plans.splice(i,1);writeL(K.pricing,c);openTab("pricing")}
+function planAdd(){const c=planCfg();c.plans.push({plan:"New plan",amount:"$0",per:"/month",features:[],cta:"Choose"});writeL(K.pricing,c);openTab("pricing")}
+
+/* --- Users & Permissions --- */
+TABS.users=()=>{
+  const users=AdminUsers.all();
+  const PERMS=["analyse","export","ai-keys","agency-room","compare-models","admin"];
+  $("admPanel").innerHTML=`<h2>Users, Permissions &amp; Subscriptions</h2>
+  <div class="sub">User registry (backend-ready shape). On this local deployment there is one real user per browser; the schema is what a server would sync.</div>
+  ${users.map((u,i)=>`<div class="row-item"><div style="flex:1">
+    <b>${esc(u.name)}</b> <span class="tag ${u.role==="owner"?"lime":""}">${esc(u.role)}</span> <span class="tag">${esc(u.plan||"free")}</span> <span class="tag ${u.status==="active"?"green":"amber"}">${esc(u.status||"active")}</span>
+    <div class="meta">${esc(u.email||"no email")} · id ${esc(u.id)}</div>
+    <div class="adm-2" style="margin-top:10px">
+      <div class="fld"><label>Role</label><select onchange="userSet(${i},'role',this.value)">${["owner","admin","member","viewer"].map(r=>`<option${u.role===r?" selected":""}>${r}</option>`).join("")}</select></div>
+      <div class="fld"><label>Subscription plan</label><select onchange="userSet(${i},'plan',this.value)">${["free","pro","studio"].map(r=>`<option${(u.plan||"free")===r?" selected":""}>${r}</option>`).join("")}</select></div>
+    </div>
+    <div class="fld"><label>Permissions</label><div>${PERMS.map(p=>`<label style="display:inline-flex;align-items:center;gap:5px;margin:0 12px 6px 0;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:12.5px;color:var(--bone-dim)"><input type="checkbox" ${(u.permissions||[]).includes(p)?"checked":""} onchange="userPerm(${i},'${p}',this.checked)" style="accent-color:var(--lime)">${p}</label>`).join("")}</div></div>
+    </div>
+    <div class="acts">${u.role!=="owner"?`<button class="btn small" onclick="userSet(${i},'status','${u.status==="active"?"suspended":"active"}')">${u.status==="active"?"Suspend":"Reactivate"}</button><button class="btn small" onclick="AdminUsers.remove('${u.id}');openTab('users')">✕</button>`:""}</div></div>`).join("")}
+  <div class="adm-form"><h4>Add user (pre-provision)</h4>
+    <div class="adm-2">
+      <div class="fld"><label>Name</label><input id="nuName" placeholder="Jane Wanjiru"></div>
+      <div class="fld"><label>Email</label><input id="nuEmail" placeholder="jane@studio.co.ke"></div>
+    </div>
+    <button class="btn primary" onclick="userAdd()">Add user</button></div>`;
+};
+function userSet(i,k,v){const list=AdminUsers.all();list[i][k]=v;AdminUsers.save(list);toast("User updated");if(k==="status")openTab("users")}
+function userPerm(i,p,on){const list=AdminUsers.all();const set=new Set(list[i].permissions||[]);on?set.add(p):set.delete(p);list[i].permissions=[...set];AdminUsers.save(list);toast("Permissions updated")}
+function userAdd(){
+  const n=$("nuName").value.trim();if(!n){toast("Name needed");return}
+  AdminUsers.upsert({id:uid(),name:n,email:$("nuEmail").value.trim()||null,role:"member",plan:"free",status:"active",permissions:["analyse","export"]});
+  openTab("users");
+}
+
+/* --- Feature Releases --- */
+TABS.flags=()=>{
+  const flags=Features.all();
+  const NEXT={draft:["testing","Push to private testing"],testing:["approved","Approve for release"],approved:["live","🚀 Push live to all users"],live:[null,null]};
+  $("admPanel").innerHTML=`<h2>Feature Release System</h2>
+  <div class="sub">Build → test privately in the Admin workspace → approve → push live. Customers only ever see <b>live</b> features; everything else stays inside your workspace.</div>
+  ${flags.map(f=>{const[next,label]=NEXT[f.status]||[];return `<div class="row-item"><div>
+    <b>${esc(f.name)}</b> <span class="status-pill status-${f.status}">${f.status}</span>
+    <div class="meta">id: ${esc(f.id)} · updated ${new Date(f.at).toLocaleString()}</div>
+    <div style="font-size:12.5px;color:var(--bone-dim);margin-top:6px">${esc(f.desc||"")}</div></div>
+    <div class="acts">
+      ${next?`<button class="btn small ${next==="live"?"primary":""}" onclick="Features.setStatus('${f.id}','${next}');openTab('flags');toast('${next==="live"?"Feature is LIVE for all users":"Status updated"}')">${label}</button>`:""}
+      ${f.status==="live"?`<button class="btn small" onclick="Features.setStatus('${f.id}','testing');openTab('flags');toast('Rolled back to private testing')">↩ Roll back</button>`:""}
+      <button class="btn small" onclick="Features.remove('${f.id}');openTab('flags')">✕</button>
+    </div></div>`}).join("")||'<p style="color:var(--mute)">No features in the pipeline.</p>'}
+  <div class="adm-form"><h4>Register a new feature</h4>
+    <div class="adm-2">
+      <div class="fld"><label>Feature id (code hook — used with Features.isOn('id'))</label><input id="nfId" placeholder="e.g. pdf-export"></div>
+      <div class="fld"><label>Name</label><input id="nfName" placeholder="PDF Export"></div>
+    </div>
+    <div class="fld"><label>Description</label><textarea id="nfDesc" placeholder="What it does, how to test it"></textarea></div>
+    <button class="btn primary" onclick="flagAdd()">Add as draft</button>
+    <p style="margin-top:12px;font-size:12px;color:var(--mute)">Gate any code with <b>Features.isOn("your-id")</b> — it returns true in the Admin workspace from "testing" onward, and for everyone once "live". The Export JSON button in the Studio is wired this way as the working example.</p></div>`;
+};
+function flagAdd(){
+  const id=$("nfId").value.trim().toLowerCase().replace(/\s+/g,"-");
+  if(!id){toast("Feature id needed");return}
+  Features.upsert({id,name:$("nfName").value.trim()||id,desc:$("nfDesc").value.trim(),status:"draft"});
+  openTab("flags");
+}
+
+/* --- Internal Notes --- */
+TABS.notes=()=>crudList({
+  title:"Internal Notes",sub:"Owner-only notes: decisions, roadmap thoughts, client intel. Never visible on the user platform.",
+  storeKey:K.notes,
+  itemTitle:it=>it.title||"(untitled)",itemMeta:it=>it.at?new Date(it.at).toLocaleString():"",
+  fields:[
+    {id:"title",label:"Title",ph:"e.g. Q3 roadmap"},
+    {id:"note",label:"Note",type:"textarea",h:120}
+  ]
+});
+
+initGate();
+</script>
+</body>
+</html>

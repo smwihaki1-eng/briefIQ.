@@ -1,0 +1,94 @@
+/* ============================================================
+   BriefIQ — Redesign Skin
+   Applies the approved website design (Anton / Archivo Black /
+   Space Grotesk / Space Mono, poster orange #FF4D00 + blue
+   #1500FF, ink #111 on white) to the Studio app and the Owner
+   Dashboard, WITHOUT touching studio.css structure.
+   Loaded AFTER css/studio.css — token overrides win.
+   NOTE: cascade order matters — the dark/:root block must come
+   BEFORE the light block so [data-theme=light] wins in light mode.
+   ============================================================ */
+
+:root{
+  --radius:18px;
+  --display:'Anton',Impact,sans-serif;
+  --black:'Archivo Black',sans-serif;
+}
+
+/* ---------- dark = the design's ink sections ---------- */
+:root, [data-theme=dark]{
+  --ink:#0d0d0d;
+  --ink2:#161615;
+  --card:#1d1d1c;
+  --card2:#242422;
+  --line:#2e2e2c;
+  --bone:#f2efe8;
+  --bone-dim:#c9c7bf;
+  --mute:#8a877e;
+  --lime:#3DFF7E;           /* accent — design lime-green on ink */
+  --lime-dim:#8cffb4;
+  --orange:#FF4D00;
+  --red:#ff8a80;
+  --amber:#FFB800;
+  --green:#3DFF7E;
+  --topbar-bg:rgba(13,13,13,.92);
+}
+
+/* ---------- light = the poster look of the landing page ---------- */
+[data-theme=light]{
+  --ink:#ffffff;            /* page background */
+  --ink2:#ffffff;           /* panel background */
+  --card:#faf9f6;
+  --card2:#f2efe8;
+  --line:#e6e4dc;
+  --bone:#111111;           /* primary text */
+  --bone-dim:#55534e;
+  --mute:#8a877e;
+  --lime:#1500FF;           /* accent — design blue */
+  --lime-dim:#1B4BFF;
+  --orange:#c23a00;         /* readable orange for text on white */
+  --red:#E8262B;
+  --amber:#8a6200;
+  --green:#00A651;
+  --topbar-bg:rgba(255,255,255,.92);
+}
+
+/* ---------- typography: Anton display voice ---------- */
+.hero h1,
+.panel-head h2,
+.sec-head h2,
+.modal h3,
+.empty-state .big,
+.adm-panel h2{
+  font-family:var(--display);
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+.hero h1{line-height:.95;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+
+/* flat Archivo Black wordmark (kills the old sticker logo) */
+.logo{font-family:var(--black);font-weight:400}
+.slogo{display:inline-flex;align-items:baseline;background:none;border:none;border-radius:0;padding:0;transform:none;box-shadow:none;line-height:1}
+.slogo b,.slogo i{font-family:var(--black);font-weight:400;font-style:normal;font-size:23px;color:var(--bone);letter-spacing:-.5px;text-shadow:none;-webkit-text-stroke:0;transform:none;margin:0}
+.slogo i{color:#FF4D00}
+
+/* ---------- poster borders & buttons ---------- */
+.topbar{border-bottom:1.5px solid var(--bone)}
+.btn{border-width:1.5px}
+.btn.primary{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.btn.primary:hover{background:var(--lime);border-color:var(--lime);color:#fff}
+[data-theme=dark] .btn.primary:hover{color:var(--ink)}
+.analyse-btn{background:#FF4D00;color:#fff;border-radius:100px;transition:transform .18s,background .18s}
+.analyse-btn:hover{background:var(--lime);color:#fff;transform:translateY(-2px)}
+[data-theme=dark] .analyse-btn:hover{color:var(--ink)}
+
+/* cards lift like the landing page */
+.panel,.adm-panel{border-width:1.5px;border-color:var(--line)}
+.sec{border-width:1.5px}
+.icard,.sol,.flag,.row-item,.stat{transition:transform .18s,box-shadow .18s}
+.icard:hover,.sol:hover,.row-item:hover,.stat:hover{transform:translateY(-3px)}
+
+/* mono kickers stay uppercase and tracked */
+.kicker,.sec-num{font-family:var(--mono);letter-spacing:2.2px;text-transform:uppercase}

@@ -1,0 +1,124 @@
+/* ============================================================
+   BriefIQ — Approved-design page skin
+   Loaded AFTER css/studio.css on the design site (index.html).
+   Retokenizes the report renderer, modals and toast to the
+   approved Claude Design language: #f0eee9 page, white cards
+   with 1.5px #111 borders and 22px radius, Anton headings,
+   Space Mono kickers, #FF4D00 / #1500FF accents. Light only —
+   the approved design has a single (light) appearance.
+   ============================================================ */
+
+:root, [data-theme=dark], [data-theme=light]{
+  --accent:#FF4D00;
+  --accent-text-light:#c23a00;
+  --btn:#FF4D00;
+  --radius:22px;
+  --serif:'Anton',Impact,sans-serif;
+  --sans:'Space Grotesk',system-ui,sans-serif;
+  --mono:'Space Mono',monospace;
+  --display:'Anton',Impact,sans-serif;
+  --black:'Archivo Black',sans-serif;
+
+  --ink:#f0eee9;            /* page background (design canvas) */
+  --ink2:#ffffff;           /* card background */
+  --card:#faf9f6;
+  --card2:#f2efe8;
+  --line:#e6e4dc;
+  --bone:#111111;
+  --bone-dim:#55534e;
+  --mute:#8a877e;
+  --lime:#1500FF;           /* accent — design blue */
+  --lime-dim:#1B4BFF;
+  --orange:#c23a00;
+  --red:#E8262B;
+  --amber:#8a6200;
+  --green:#00A651;
+  --topbar-bg:rgba(240,238,233,.92);
+}
+
+body{background:#f0eee9;color:#111}
+
+/* ---------- report sections as design cards ---------- */
+.sec{background:#fff;border:1.5px solid #111;border-radius:22px;padding:34px 36px}
+.sec h2{font-family:var(--display);font-weight:400;font-size:26px;text-transform:uppercase;letter-spacing:.5px;color:#2b2b28}
+.sec-num{color:#FF4D00}
+.score-hero{background:#fff;border:1.5px solid #111;border-radius:22px}
+
+/* section nav chips — pills on the canvas colour */
+.secnav{top:0;background:rgba(240,238,233,.94);border-bottom:1.5px solid #111}
+.chip{border:1.5px solid #111;color:#111;background:#fff}
+.chip:hover{background:#111;color:#fff;border-color:#111}
+
+/* flags/cards nested inside sections */
+.flag,.sol,.icard,.terr,.chal,.ref{background:#faf9f6;border-color:#e6e4dc}
+
+/* ---------- buttons ---------- */
+.btn{border:1.5px solid #111;color:#111;font-weight:700}
+.btn:hover{background:#111;color:#fff;border-color:#111}
+.btn.primary{background:#FF4D00;border-color:#FF4D00;color:#fff}
+.btn.primary:hover{background:#1500FF;border-color:#1500FF;color:#fff}
+.btn.ghost{border-color:transparent;color:#55534e}
+.analyse-btn{background:#FF4D00;color:#fff;border-radius:100px}
+.analyse-btn:hover{background:#1500FF;color:#fff}
+
+/* ---------- modals & toast (design language) ---------- */
+.modal{background:#fff;border:1.5px solid #111;border-radius:22px}
+.modal h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.5px;color:#2b2b28}
+.toast{background:#0d0d0d;color:#f2efe8;border:none;border-radius:100px;font-weight:700}
+.fld input,.fld select,.fld textarea{background:#fff;border:1.5px solid #111;border-radius:12px;color:#111}
+.fld label{color:#55534e}
+
+/* ---------- advanced configuration panel (analyse page) ----------
+   Injected by site-runtime.js inside the approved input card.
+   Controls copy the design's own select/input styling verbatim. */
+.advcfg-toggle{font-family:'Space Mono';font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#55534e;cursor:pointer;user-select:none;padding:2px 0}
+.advcfg-toggle:hover{color:#1500FF}
+.advcfg{display:none;grid-template-columns:repeat(3,1fr);gap:14px;margin:2px 0 4px}
+.advcfg.open{display:grid}
+.advcfg .k{grid-column:1/-1;font-family:'Space Mono';font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#FF4D00;margin-top:8px}
+.advcfg .f label{display:block;font-family:'Space Mono';font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#55534e;margin-bottom:8px}
+.advcfg .f select,.advcfg .f input{width:100%;box-sizing:border-box;border:1.5px solid #111;border-radius:12px;padding:13px 14px;font-size:14px;font-weight:700;font-family:'Space Grotesk',sans-serif;background:#fff;color:#111;cursor:pointer;min-height:0}
+.advcfg .f input{cursor:text}
+.advcfg .f .custom{display:none;margin-top:8px}
+.advcfg .f .custom.show{display:block}
+.advcfg .wide{grid-column:1/-1}
+.advcfg .pills{display:flex;flex-wrap:wrap;gap:8px}
+.advpill{border:1.5px solid #111;border-radius:100px;padding:8px 14px;font-weight:700;font-size:12.5px;cursor:pointer;background:#fff;color:#111;transition:background .15s,color .15s}
+.advpill.on{background:#111;color:#fff}
+@media(max-width:767px){.advcfg{grid-template-columns:1fr}}
+
+/* the hidden compatibility layer must never paint */
+#compatLayer{display:none !important}
+
+/* relevance engine */
+.sec.rel-off{display:none}
+.sec.rel-min>*:not(.sec-head){display:none}
+.sec.rel-min .sec-head{cursor:pointer}
+.sec.rel-min .sec-head h2:after{content:" ▸";color:#FF4D00}
+
+/* ---------- PDF export (print-to-PDF) ---------- */
+#printRoot{display:none}
+@media print{
+  body.printing-report>:not(#printRoot){display:none !important}
+  body.printing-report #printRoot{display:block !important;position:static;background:#fff}
+  #printRoot{font-family:'Space Grotesk',system-ui,sans-serif;color:#111}
+  #printRoot .pr-head{border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:16px}
+  #printRoot .sec{border:1px solid #999;border-radius:0;padding:16px 18px;margin:0 0 12px;background:#fff !important;break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  #printRoot .sec *{background:transparent !important;color:#111 !important;animation:none !important;opacity:1 !important;transform:none !important}
+  #printRoot .sec h2{font-size:17px}
+  #printRoot .sec-num{color:#555 !important}
+  #printRoot .lede{color:#444 !important;font-size:11.5px}
+  #printRoot .kv{font-size:11px}
+  #printRoot .kv .k{color:#666 !important;font-size:9px}
+  #printRoot .flag,#printRoot .sol,#printRoot .icard,#printRoot .terr,#printRoot .ref{border:1px solid #ccc !important;break-inside:avoid}
+  #printRoot .tag{border:1px solid #999 !important;font-size:9px}
+  #printRoot .score-hero{border:1px solid #999;break-inside:avoid}
+  #printRoot a{text-decoration:none}
+}
+
+/* hero Brief Health scorecard: now flows in the .hero-mid flex row beside the
+   intro paragraph (see index.html) and wraps below it on narrow screens — so it
+   can never overlap the headline at any width. No absolute positioning. */
+.hero-mid{align-items:stretch}
+.heroScore{position:relative;z-index:2}
+@media (max-width:520px){ .heroScore{width:100% !important} }

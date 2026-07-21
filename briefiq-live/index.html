@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BriefIQ — Check the brief before it costs you</title>
+<meta name="description" content="Paste any client brief. In 30 seconds BriefIQ scores it, flags what's missing, and hands you the questions to ask — before the vague parts turn into unpaid revisions. Free, no signup, works offline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231B4BFF%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial,sans-serif%27 font-weight=%27bold%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27%23ffffff%27%3Eb%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1B4BFF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BriefIQ">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<!-- Update the host in canonical/og:url/og:image when the production domain changes (see robots.txt) -->
+<link rel="canonical" href="https://briefiq.netlify.app/">
+<meta property="og:title" content="BriefIQ — Check the brief before it costs you">
+<meta property="og:description" content="Paste a client brief, get the score, the red flags and the questions to ask — in 30 seconds, before you waste a week on the wrong work.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://briefiq.netlify.app/">
+<meta property="og:image" content="https://briefiq.netlify.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BriefIQ — Check the brief before it costs you">
+<meta name="twitter:description" content="Paste a client brief, get the score, the red flags and the questions to ask — in 30 seconds.">
+<meta name="twitter:image" content="https://briefiq.netlify.app/assets/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "BriefIQ",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "Checks client briefs before work starts: paste a brief and in 30 seconds get a quality score, red flags and the questions to ask the client. Full strategic analysis behind the check. Runs offline in the browser.",
+  "url": "https://briefiq.netlify.app/",
+  "image": "https://briefiq.netlify.app/assets/og-image.png",
+  "offers": [
+    {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Pro", "price": "20", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Team", "price": "99", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Agency", "price": "199", "priceCurrency": "USD"}
+  ]
+}
+</script>
+<link rel="stylesheet" href="css/studio.css?v=20260712">
+<link rel="stylesheet" href="css/design-page.css?v=20260712">
+<link rel="stylesheet" href="css/responsive.css?v=20260712">
+<link rel="stylesheet" href="css/landing.css?v=20260712">
+</head>
+<body>
+<noscript><div style="padding:40px;text-align:center;font-family:sans-serif">BriefIQ needs JavaScript to run. Please enable JavaScript and reload.</div></noscript>
+
+
+
+
+<div class="app-shell" style="display:flex;min-height:100vh;background:#f0eee9;align-items:stretch">
+
+  <!-- ============ SIDEBAR (1b) ============ -->
+  <nav aria-label="Main navigation" style="width:224px;flex:none;position:sticky;top:0;height:100vh;box-sizing:border-box;padding:24px 18px;display:flex;flex-direction:column;gap:13px;background:#f0eee9;z-index:20">
+    <a href="#" data-dc-click="goHome" class="dcbtn" aria-label="BriefIQ — home" style="cursor:pointer;margin-bottom:2px;display:block">
+      <div style="font-family: 'Archivo Black'; font-size: 27px; letter-spacing: -1px; line-height: 1; color: #1B4BFF">briefiq<span style="color:#FF4D00">.</span></div>
+      <div style="font-family:'Space Mono';font-size:8.5px;letter-spacing:1.6px;margin-top:6px;color:#111">CREATIVE INTELLIGENCE OS</div>
+    </a>
+    <a href="#how" data-dc-click="goHow" data-dcring="how" style="background:#1B4BFF;border-radius:14px;padding:15px;flex:1;min-height:96px;max-height:128px;display:flex;flex-direction:column;justify-content:space-between;color:#0d0d0d;font-weight:700;cursor:pointer;transition:transform .18s;box-shadow:none" class="dchv0 dcbtn">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span>01</span><span aria-hidden="true">↗</span></div>
+      <div style="font-size:15px">How it works</div>
+    </a>
+    <a href="#ai" data-dc-click="goAI" data-dcring="ai" style="background:#FFB800;border-radius:14px;padding:15px;flex:1;min-height:96px;max-height:128px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;cursor:pointer;transition:transform .18s;box-shadow:none" class="dchv0 dcbtn">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span>02</span><span aria-hidden="true">↗</span></div>
+      <div style="font-size:15px">Bring any AI</div>
+    </a>
+    <a href="#who" data-dc-click="goWho" data-dcring="who" style="background:#FF5219;border-radius:14px;padding:15px;flex:1;min-height:96px;max-height:128px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;cursor:pointer;transition:transform .18s;box-shadow:none" class="dchv0 dcbtn">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span>03</span><span aria-hidden="true">↗</span></div>
+      <div style="font-size:15px">Who it's for</div>
+    </a>
+    <a href="#pricing" data-dc-click="goPricing" data-dcring="pricing" style="background:#00A651;border-radius:14px;padding:15px;flex:1;min-height:96px;max-height:128px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;cursor:pointer;transition:transform .18s;box-shadow:none" class="dchv0 dcbtn">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span>04</span><span aria-hidden="true">↗</span></div>
+      <div style="font-size:15px">Pricing</div>
+    </a>
+    <a href="#analyse" style="background:#9B51FF;border-radius:14px;padding:16px 18px;font-weight:700;font-size:15px;text-align:center;cursor:pointer;transition:transform .18s,background .18s;display:block" class="dchv1 dcbtn" data-dc-click="goAnalyse">Check a Brief</a>
+    <button type="button" data-dc-click="goLogin" id="dcNavLogin" style="text-align:center;font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:underline;padding:2px 0" class="dchv2 dcbtn">Log in</button>
+    <a href="support.html" style="text-align:center;font-family:'Space Mono';font-size:9px;letter-spacing:1.5px;color:#6c6a62;text-decoration:underline">SUPPORT &amp; HELP</a>
+  </nav>
+
+  <!-- ============ MAIN ============ -->
+  <div style="flex:1;min-width:0;padding:24px 26px 26px 10px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+
+    <!-- ================= HOME ================= -->
+    <div class="dc-page" data-dcpage="home" hidden>
+      <div style="display:flex;flex-direction:column;gap:18px">
+
+        <!-- red ribbon -->
+        <div aria-hidden="true" style="background:#E8262B;border-radius:100px;padding:13px 0;overflow:hidden">
+          <div style="display:inline-flex;width:max-content;white-space:nowrap;font-weight:700;font-size:15px;color:#FFB800;animation:marq 26s linear infinite">
+            <span style="margin:0 18px">Brief Quality Score</span>⚡<span style="margin:0 18px">Red Flag Detector</span>◆<span style="margin:0 18px">Solution Diagnosis</span>⚡<span style="margin:0 18px">Insight Engine</span>◆<span style="margin:0 18px">Campaign Ideas</span>⚡<span style="margin:0 18px">Agency Room — 10 AI Specialists</span>◆
+            <span style="margin:0 18px">Brief Quality Score</span>⚡<span style="margin:0 18px">Red Flag Detector</span>◆<span style="margin:0 18px">Solution Diagnosis</span>⚡<span style="margin:0 18px">Insight Engine</span>◆<span style="margin:0 18px">Campaign Ideas</span>⚡<span style="margin:0 18px">Agency Room — 10 AI Specialists</span>◆
+          </div>
+        </div>
+
+        <!-- hero -->
+        <div style="background:#fff;border-radius:22px;padding:62px 56px 58px;position:relative;overflow:hidden">
+          <div style="display:flex;align-items:center;gap:8px;font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:26px;animation:rise .7s .05s both">
+            <span style="color:#FF4D00;font-size:15px">✳</span> Free brief check · 30 seconds · No signup · Works offline
+          </div>
+          <h1 class="hero-h1" style="font-family:Anton;line-height:.94;text-transform:uppercase;color:#2b2b28;letter-spacing:.5px;animation:rise .8s .15s both;margin:0;font-weight:400">
+            The brief is<br>
+            <span style="display:inline-flex;align-items:center">ly<svg aria-hidden="true" focusable="false" width="200" height="82" viewBox="0 0 220 90" style="margin:0 -6px"><path d="M8 62 C 30 10, 58 10, 62 55 C 66 92, 34 92, 38 55 C 42 12, 78 12, 82 55 C 86 92, 54 92, 58 55 C 62 12, 98 12, 102 55 C 106 92, 74 92, 78 55 C 82 12, 118 12, 122 55 C 126 92, 94 92, 98 55 C 102 12, 138 12, 142 55 C 146 92, 114 92, 118 55 C 122 12, 158 12, 162 55 C 166 92, 134 92, 138 55 C 142 12, 178 12, 182 55 C 186 78, 200 72, 212 62" fill="none" stroke="#FF4D00" stroke-width="7" stroke-linecap="round" style="stroke-dasharray:2700;stroke-dashoffset:2700;animation:coilDraw 1.6s .7s ease forwards"></path></svg>ing</span> to you.<br>
+            <span style="color:#1500FF">Catch it in 30 seconds.</span>
+          </h1>
+          <svg aria-hidden="true" focusable="false" width="120" height="64" viewBox="0 0 120 60" style="position:absolute;right:110px;bottom:150px;animation:floaty 3.6s ease-in-out infinite"><path d="M6 44 Q 24 10 40 34 Q 56 58 70 26 Q 80 8 96 22" stroke="#1500FF" stroke-width="6" fill="none" stroke-linecap="round"></path><path d="M96 22 L110 18 M96 22 L100 36" stroke="#1500FF" stroke-width="6" fill="none" stroke-linecap="round"></path></svg>
+          <div aria-hidden="true" style="position:absolute;right:310px;bottom:64px;font-size:36px;color:#FFB800;line-height:1;animation:spinRing 9s linear infinite">✳</div>
+          <div class="hero-mid" style="display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap;margin:32px 0 34px">
+          <p style="flex:1 1 380px;max-width:560px;font-size:17px;line-height:1.6;color:#55534e;margin:0;animation:rise .8s .35s both">Paste any client brief. BriefIQ scores it, flags what's missing, and hands you the exact questions to ask — <b>before</b> the vague parts turn into unpaid revisions. Built for the people who get the messy briefs, from Nairobi to Jakarta.</p>
+          <!-- brief health scorecard — what BriefIQ discovers, readable in 3 seconds -->
+          <div class="heroScore" style="flex:0 0 auto;background:#1500FF;border-radius:18px;padding:20px 22px;color:#fff;box-shadow:7px 7px 0 #0d0d0d;width:238px;box-sizing:border-box;animation:rise .8s .55s both">
+            <div style="font-family:'Space Mono';font-size:9px;letter-spacing:2px;color:#b9c2ff;margin-bottom:8px">✳ BRIEF HEALTH — WHAT BRIEFIQ FINDS</div>
+            <div style="display:flex;align-items:baseline;gap:6px"><span style="font-family:Anton;font-size:54px;line-height:1">51</span><span style="font-family:'Space Mono';font-size:10px;color:#b9c2ff">/100</span></div>
+            <div style="display:flex;gap:4px;margin:12px 0 4px">
+              <span style="flex:1;text-align:center;font-family:'Space Mono';font-size:8px;letter-spacing:1px;padding:4px 0;border-radius:6px;background:rgba(255,255,255,.14);color:#b9c2ff">POOR</span>
+              <span style="flex:1;text-align:center;font-family:'Space Mono';font-size:8px;letter-spacing:1px;padding:4px 0;border-radius:6px;background:#3DFF7E;color:#0d0d0d;font-weight:700">FAIR</span>
+              <span style="flex:1;text-align:center;font-family:'Space Mono';font-size:8px;letter-spacing:1px;padding:4px 0;border-radius:6px;background:rgba(255,255,255,.14);color:#b9c2ff">GOOD</span>
+              <span style="flex:1;text-align:center;font-family:'Space Mono';font-size:8px;letter-spacing:1px;padding:4px 0;border-radius:6px;background:rgba(255,255,255,.14);color:#b9c2ff">GREAT</span>
+            </div>
+            <div style="font-family:'Space Mono';font-size:10px;letter-spacing:.5px;line-height:2;margin-top:8px">
+              <div style="color:#FFB800">⚑ 7 risks flagged</div>
+              <div style="color:#3DFF7E">✓ 12 opportunities found</div>
+              <div style="color:#fff">? 3 gaps to close first</div>
+            </div>
+          </div>
+          </div>
+
+          <!-- the 10-second demo: paste box lives IN the hero — one job, one verdict -->
+          <div style="max-width:680px;animation:rise .8s .5s both">
+            <textarea id="heroBrief" placeholder="Paste the client's brief here — the messier the better…" style="width:100%;box-sizing:border-box;border:1.5px solid #111;border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.55;font-family:'Space Grotesk',system-ui,sans-serif;color:#111;background:#fff;min-height:96px;resize:vertical;outline:none"></textarea>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:14px">
+              <button type="button" data-dc-click="heroCheck" style="background:#FF4D00;color:#fff;padding:17px 36px;border-radius:100px;font-weight:700;font-size:16px;cursor:pointer;transition:transform .18s,background .18s;display:inline-block" class="dchv4 dcbtn">Check this brief →</button>
+              <button type="button" data-dc-click="heroSample" class="dcbtn" style="font-size:14px;font-weight:700;color:#111;text-decoration:underline;text-underline-offset:3px;cursor:pointer">No brief handy? Try a sample messy one</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- mono marquee strip -->
+        <div aria-hidden="true" style="background:#fff;border:1.5px solid #111;border-radius:100px;padding:15px 0;overflow:hidden">
+          <div style="display:inline-flex;width:max-content;white-space:nowrap;font-family:'Space Mono';font-size:12px;letter-spacing:2px;text-transform:uppercase;animation:marq 34s linear infinite">
+            <span style="margin:0 20px">Brief Quality Score</span><span style="color:#FF4D00">✳</span><span style="margin:0 20px">Red Flag Detector</span><span style="color:#1500FF">✳</span><span style="margin:0 20px">Solution Diagnosis</span><span style="color:#FF4D00">✳</span><span style="margin:0 20px">Insight Engine</span><span style="color:#1500FF">✳</span><span style="margin:0 20px">Strategic Territories</span><span style="color:#FF4D00">✳</span><span style="margin:0 20px">Campaign Ideas</span><span style="color:#1500FF">✳</span><span style="margin:0 20px">Cannes · WARC · D&amp;AD · Effie References</span><span style="color:#FF4D00">✳</span><span style="margin:0 20px">15+ Market Packs</span><span style="color:#1500FF">✳</span>
+            <span style="margin:0 20px">Brief Quality Score</span><span style="color:#FF4D00">✳</span><span style="margin:0 20px">Red Flag Detector</span><span style="color:#1500FF">✳</span><span style="margin:0 20px">Solution Diagnosis</span><span style="color:#FF4D00">✳</span><span style="margin:0 20px">Insight Engine</span><span style="color:#1500FF">✳</span><span style="margin:0 20px">Strategic Territories</span><span style="color:#FF4D00">✳</span><span style="margin:0 20px">Campaign Ideas</span><span style="color:#1500FF">✳</span><span style="margin:0 20px">Cannes · WARC · D&amp;AD · Effie References</span><span style="color:#FF4D00">✳</span><span style="margin:0 20px">15+ Market Packs</span><span style="color:#1500FF">✳</span>
+          </div>
+        </div>
+
+        <!-- blue statement band -->
+        <div data-rv="0" style="background:#1500FF;color:#f2efe8;border-radius:22px;padding:104px 80px;text-align:center;position:relative;overflow:hidden;opacity:0;transform:translateY(34px)">
+          <div aria-hidden="true" style="position:absolute;left:12%;top:22%;width:10px;height:10px;background:#FFB800;animation:bob 4s ease-in-out infinite"></div>
+          <div aria-hidden="true" style="position:absolute;right:15%;bottom:20%;width:9px;height:9px;background:#FF5219;animation:bob 5s .8s ease-in-out infinite"></div>
+          <div aria-hidden="true" style="position:absolute;left:7%;bottom:20%;font-size:38px;color:#FFB800;line-height:1;animation:spinRing 11s linear infinite">✳</div>
+          <div aria-hidden="true" style="position:absolute;right:9%;top:16%;font-size:30px;color:#3DFF7E;line-height:1;animation:spinRing 8s linear infinite reverse">✳</div>
+          <h2 style="font-family:Anton;font-size:52px;line-height:1.08;text-transform:uppercase;max-width:960px;margin:0 auto;font-weight:400">A vague brief costs the client nothing. Every hour of confusion gets billed to you.</h2>
+        </div>
+
+        <!-- 3 step bento -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px">
+          <a href="#how" data-rv="0" data-dc-click="goHow" data-dcring="how" style="background:#FF5219;border-radius:22px;padding:34px;color:#0d0d0d;cursor:pointer;transition:transform .2s;opacity:0;transform:translateY(34px);display:block" class="dchv6 dcbtn">
+            <span style="border:1.5px solid #0d0d0d;border-radius:100px;padding:8px 18px;font-size:13px;font-weight:700;display:inline-block">01 · The revisions</span>
+            <div style="font-family:Anton;font-size:30px;line-height:1.05;text-transform:uppercase;margin:64px 0 12px">Unpaid rounds, every time</div>
+            <p style="font-size:14.5px;line-height:1.55;margin:0;color:#33150a">A messy brief adds two or three revision rounds. Each one is days of work you'll never invoice. On a fixed fee, that's your rate cut in half — for someone else's vagueness.</p>
+          </a>
+          <a href="#how" data-rv=".12" data-dc-click="goHow" data-dcring="how" style="background:#FFB800;border-radius:22px;padding:34px;color:#0d0d0d;cursor:pointer;transition:transform .2s;opacity:0;transform:translateY(34px);display:block" class="dchv6 dcbtn">
+            <span style="border:1.5px solid #0d0d0d;border-radius:100px;padding:8px 18px;font-size:13px;font-weight:700;display:inline-block">02 · The blame</span>
+            <div style="font-family:Anton;font-size:30px;line-height:1.05;text-transform:uppercase;margin:64px 0 12px">"That's not what I meant"</div>
+            <p style="font-size:14.5px;line-height:1.55;margin:0;color:#4a3400">When the brief was never really agreed, wrong work looks like YOUR failure. Vague briefs don't just cost hours — they cost the client's confidence in you, which costs the next project.</p>
+          </a>
+          <a href="#how" data-rv=".24" data-dc-click="goHow" data-dcring="how" style="background:#00A651;border-radius:22px;padding:34px;color:#0d0d0d;cursor:pointer;transition:transform .2s;opacity:0;transform:translateY(34px);display:block" class="dchv6 dcbtn">
+            <span style="border:1.5px solid #0d0d0d;border-radius:100px;padding:8px 18px;font-size:13px;font-weight:700;display:inline-block">03 · The pattern</span>
+            <div style="font-family:Anton;font-size:30px;line-height:1.05;text-transform:uppercase;margin:64px 0 12px">A week a month, donated</div>
+            <p style="font-size:14.5px;line-height:1.55;margin:0;color:#002a10">Two or three projects a month, one goes sideways from a bad brief — that's roughly a week of unpaid labour every month, donated to other people's vagueness. The check takes 30 seconds.</p>
+          </a>
+        </div>
+
+        <!-- ===== LIVE DEMO: real engine scores the sample brief ===== -->
+        <div data-rv="0" id="demoBlock" style="background:#fff;border-radius:22px;padding:44px 44px 40px;opacity:0;transform:translateY(34px)">
+          <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#FF4D00;margin-bottom:12px">✳ See it work — live, in your browser</div>
+          <h2 style="font-family:Anton;font-size:clamp(30px,4vw,44px);line-height:.98;text-transform:uppercase;color:#2b2b28;margin:0 0 8px;font-weight:400">Watch a messy brief get scored</h2>
+          <p style="font-size:15px;line-height:1.6;color:#55534e;max-width:640px;margin:0 0 28px">Real output from the built-in engine — no mockup, no network. This is the same analysis you'd get, running right now on a deliberately messy sample brief.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch">
+            <!-- the brief -->
+            <div style="background:#f0eee9;border-radius:18px;padding:24px 26px;display:flex;flex-direction:column">
+              <div style="font-family:'Space Mono';font-size:10px;letter-spacing:2px;color:#8a877e;margin-bottom:12px">THE BRIEF (PASTED AS-IS)</div>
+              <p id="demoBrief" style="font-size:14px;line-height:1.6;color:#33322e;margin:0;flex:1"></p>
+            </div>
+            <!-- the scorecard -->
+            <div style="background:#1500FF;border-radius:18px;padding:24px 26px;color:#fff;display:flex;flex-direction:column">
+              <div style="font-family:'Space Mono';font-size:10px;letter-spacing:2px;color:#b9c2ff;margin-bottom:10px" id="demoStatus">✳ BRIEF HEALTH — DIAGNOSING…</div>
+              <div style="display:flex;align-items:baseline;gap:8px"><span id="demoScore" style="font-family:Anton;font-size:64px;line-height:1;font-weight:400">0</span><span style="font-family:'Space Mono';font-size:12px;color:#b9c2ff">/100</span><span id="demoGrade" style="font-family:'Space Mono';font-size:10px;letter-spacing:1.5px;color:#3DFF7E;margin-left:auto;align-self:center"></span></div>
+              <div style="height:1px;background:rgba(255,255,255,.18);margin:16px 0"></div>
+              <div id="demoFlagsK" style="font-family:'Space Mono';font-size:10px;letter-spacing:1.5px;color:#FFB800;margin-bottom:8px"></div>
+              <div id="demoFlags" style="font-family:'Space Mono';font-size:11.5px;line-height:1.9;color:#dbe4ff;flex:1"></div>
+              <div style="height:1px;background:rgba(255,255,255,.18);margin:14px 0"></div>
+              <div style="font-family:'Space Mono';font-size:10px;letter-spacing:1.5px;color:#b9c2ff;margin-bottom:6px">SOLUTION DIAGNOSIS</div>
+              <div id="demoDiag" style="font-family:Anton;font-size:22px;line-height:1.1;text-transform:uppercase;font-weight:400"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:22px">
+            <a href="#analyse" data-dc-click="goAnalyse" style="background:#FF4D00;color:#fff;padding:15px 32px;border-radius:100px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .18s,background .18s;display:inline-block" class="dchv7 dcbtn">Try your own brief ↗</a>
+            <button type="button" id="demoReplay" style="border:1.5px solid #111;padding:14px 28px;border-radius:100px;font-weight:700;font-size:14px;cursor:pointer;background:#fff" class="dcbtn">↻ Replay</button>
+          </div>
+        </div>
+
+        <!-- ===== SOCIAL PROOF (placeholder — swap TODOs for real quotes) ===== -->
+        <div data-rv="0" style="background:#FFB800;border-radius:22px;padding:44px;opacity:0;transform:translateY(34px)">
+          <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#0d0d0d;margin-bottom:12px">✳ What creatives say <span style="opacity:.55">· placeholder — real quotes coming</span></div>
+          <h2 style="font-family:Anton;font-size:clamp(28px,3.6vw,40px);line-height:1;text-transform:uppercase;color:#0d0d0d;margin:0 0 26px;font-weight:400">Trusted by people who read the brief twice</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px" id="proofGrid">
+            <!-- TODO(social-proof): replace each card's quote, name and role with a real, permission-cleared testimonial. -->
+            <div style="background:#fff;border-radius:16px;padding:26px">
+              <div style="font-family:Anton;font-size:22px;line-height:1.2;color:#2b2b28;margin-bottom:14px;font-weight:400">“TODO — real quote here”</div>
+              <div style="font-weight:700;font-size:14px;color:#0d0d0d">Name Surname</div>
+              <div style="font-family:'Space Mono';font-size:10px;letter-spacing:1px;color:#6c6a62;text-transform:uppercase;margin-top:3px">Role · Agency · City</div>
+            </div>
+            <div style="background:#fff;border-radius:16px;padding:26px">
+              <div style="font-family:Anton;font-size:22px;line-height:1.2;color:#2b2b28;margin-bottom:14px;font-weight:400">“TODO — real quote here”</div>
+              <div style="font-weight:700;font-size:14px;color:#0d0d0d">Name Surname</div>
+              <div style="font-family:'Space Mono';font-size:10px;letter-spacing:1px;color:#6c6a62;text-transform:uppercase;margin-top:3px">Role · Agency · City</div>
+            </div>
+            <div style="background:#fff;border-radius:16px;padding:26px">
+              <div style="font-family:Anton;font-size:22px;line-height:1.2;color:#2b2b28;margin-bottom:14px;font-weight:400">“TODO — real quote here”</div>
+              <div style="font-weight:700;font-size:14px;color:#0d0d0d">Name Surname</div>
+              <div style="font-family:'Space Mono';font-size:10px;letter-spacing:1px;color:#6c6a62;text-transform:uppercase;margin-top:3px">Role · Agency · City</div>
+            </div>
+          </div>
+          <p style="font-size:12.5px;color:#4a3400;margin:22px 0 0">Used BriefIQ on real work? <a href="mailto:smwihaki1@gmail.com?subject=BriefIQ%20testimonial" style="color:#1500FF;font-weight:700">Send a line</a> — good ones go here.</p>
+        </div>
+
+        <!-- blue pill ribbon -->
+        <div aria-hidden="true" style="background:#1B4BFF;border-radius:100px;padding:13px 0;overflow:hidden">
+          <div style="display:inline-flex;width:max-content;white-space:nowrap;font-weight:700;font-size:15px;color:#3DFF7E;animation:marq 24s linear infinite">
+            <span style="margin:0 18px">Check before you start</span>⚡<span style="margin:0 18px">Score in 30 seconds</span>◆<span style="margin:0 18px">Red flags caught early</span>⚡<span style="margin:0 18px">Questions ready to send</span>◆<span style="margin:0 18px">Start once, on agreed ground</span>⚡<span style="margin:0 18px">Works offline · No signup</span>◆
+            <span style="margin:0 18px">Check before you start</span>⚡<span style="margin:0 18px">Score in 30 seconds</span>◆<span style="margin:0 18px">Red flags caught early</span>⚡<span style="margin:0 18px">Questions ready to send</span>◆<span style="margin:0 18px">Start once, on agreed ground</span>⚡<span style="margin:0 18px">Works offline · No signup</span>◆
+          </div>
+        </div>
+
+        <!-- 2 feature cards -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <a href="#analyse" data-rv="0" data-dc-click="goAnalyse" style="background:#fff;border-radius:22px;padding:38px;cursor:pointer;transition:transform .2s;opacity:0;transform:translateY(34px);display:block" class="dchv6 dcbtn">
+            <div style="font-family: 'Space Mono'; font-size: 11px; letter-spacing: 2px; color: #E8262B; margin-bottom: 16px">BEFORE BRIEFIQ</div>
+            <div style="font-family:Anton;font-size:30px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;color:#2b2b28">Start anyway. Pay later.</div>
+            <p style="font-size:14.5px;line-height:1.6;color:#55534e;margin:0">The brief is three WhatsApp lines and a logo. Pushing back feels rude — you can't quite say WHAT's wrong. So you start. Three weeks later: "that's not what I meant," round four, and you're the one who "didn't get it."</p>
+          </a>
+          <a href="#analyse" data-rv=".12" data-dc-click="goAnalyse" style="background:#0d0d0d;border-radius:22px;padding:38px;color:#fff;cursor:pointer;transition:transform .2s;opacity:0;transform:translateY(34px);display:block" class="dchv6 dcbtn">
+            <div style="font-family: 'Space Mono'; font-size: 11px; letter-spacing: 2px; color: #3DFF7E; margin-bottom: 16px">AFTER BRIEFIQ</div>
+            <div style="font-family: Anton; font-size: 30px; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 12px; color: #3DFF7E">Check first. Start once.</div>
+            <p style="font-size:14.5px;line-height:1.6;color:#c9c9c9;margin:0">Brief arrives → 30-second check → score, flags, and five sharp questions → you send them. The client thinks "this one's a professional." You start once, on agreed ground — and get paid for thinking, not just making.</p>
+          </a>
+        </div>
+
+        <!-- footer -->
+        <div data-rv="0" style="background:#0d0d0d;border-radius:22px;padding:56px 56px 40px;position:relative;overflow:hidden;opacity:0;transform:translateY(34px)">
+          
+          <div aria-hidden="true" style="position:absolute;right:22%;top:30%;width:12px;height:12px;background:#FFB800"></div>
+          <div aria-hidden="true" style="position:absolute;right:10%;bottom:26%;width:12px;height:12px;background:#E8262B"></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:26px">
+            <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;color:#8a8a83;text-transform:uppercase">Creative Intelligence OS</div>
+            <nav aria-label="Footer" style="display:flex;gap:24px;font-size:14px;font-weight:500;color:#c9c9c9">
+              <a href="#how" data-dc-click="goHow" data-dcring="how" style="cursor:pointer" class="dcbtn">How it works</a>
+              <a href="#ai" data-dc-click="goAI" data-dcring="ai" style="cursor:pointer" class="dcbtn">Bring any AI</a>
+              <a href="#who" data-dc-click="goWho" data-dcring="who" style="cursor:pointer" class="dcbtn">Who it's for</a>
+              <a href="#pricing" data-dc-click="goPricing" data-dcring="pricing" style="cursor:pointer" class="dcbtn">Pricing</a>
+            </nav>
+          </div>
+
+          <div aria-hidden="true" style="font-family: Anton; font-size: 190px; line-height: .95; text-transform: uppercase; color: #FFFFFF; letter-spacing: 1px; text-align: center">BriefIQ<span style="color:#FF4D00;display:inline-block;animation:pulse 1.6s ease-in-out infinite">.</span><div style="position: absolute; left: 212px; top: 2px; width: 14px; height: 14px; background: #1B4BFF"></div></div><div style="display:flex;justify-content:center;margin-top:34px">
+            <a href="#analyse" data-dc-click="goAnalyse" style="background:#FF4D00;color:#fff;padding:17px 40px;border-radius:100px;font-weight:700;font-size:16px;cursor:pointer;transition:transform .18s,background .18s;display:inline-block" class="dchv7 dcbtn">Check a Brief ↗</a>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)">
+            <div style="font-family:'Space Mono';font-size:10.5px;letter-spacing:1px;color:#8a8a83;line-height:1.9">BriefIQ · Founder-led, built in Nairobi<br>© 2026 BriefIQ · Your briefs stay in your browser · <a href="mailto:smwihaki1@gmail.com" style="color:#c9c9c9;text-decoration:underline">smwihaki1@gmail.com</a></div>
+            <nav aria-label="Legal &amp; support" style="display:flex;gap:20px;font-size:13.5px;font-weight:500;color:#c9c9c9">
+              <a href="privacy.html" style="color:#c9c9c9">Privacy</a>
+              <a href="terms.html" style="color:#c9c9c9">Terms</a>
+              <a href="support.html" style="color:#c9c9c9">Support</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <div class="dc-page" data-dcpage="how" hidden>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="background:#FFB800;border-radius:22px;padding:90px 60px;background-image:linear-gradient(rgba(13,13,13,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(13,13,13,.14) 1px,transparent 1px);background-size:58px 58px">
+          <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;animation:rise .7s .05s both">✳ 01 — What BriefIQ does</div>
+          <h2 style="font-family:Anton;font-size:96px;line-height:.95;text-transform:uppercase;color:#0d0d0d;animation:rise .8s .15s both;margin:0;font-weight:400">How it<br>works <svg aria-hidden="true" focusable="false" width="150" height="62" viewBox="0 0 220 90" style="display:inline-block;vertical-align:baseline;animation:floaty 4s ease-in-out infinite"><path d="M8 62 C 30 10, 58 10, 62 55 C 66 92, 34 92, 38 55 C 42 12, 78 12, 82 55 C 86 92, 54 92, 58 55 C 62 12, 98 12, 102 55 C 106 92, 74 92, 78 55 C 82 12, 118 12, 122 55 C 126 92, 94 92, 98 55 C 102 12, 138 12, 142 55 C 146 92, 114 92, 118 55 C 122 12, 158 12, 162 55 C 166 92, 134 92, 138 55 C 142 12, 178 12, 182 55 C 186 78, 200 72, 212 62" fill="none" stroke="#E8262B" stroke-width="8" stroke-linecap="round"></path></svg></h2>
+        </div>
+        <div data-rv="0" style="background:#fff;border-radius:22px;padding:44px 56px;opacity:0;transform:translateY(34px)">
+          <p style="font-size:19px;line-height:1.65;color:#33322e;max-width:900px;margin:0">Most tools generate ads. BriefIQ works like a senior planning department: it scores the brief, flags the nonsense, finds the actual business problem, then routes to the right discipline — rebrand, packaging, social, community, product — and only then generates the work.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px">
+          <div data-rv="0" style="background:#fff;border:1.5px solid #111;border-radius:22px;padding:34px 30px;opacity:0;transform:translateY(34px);transition:transform .2s" class="dchv6">
+            <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;color:#FF4D00;margin-bottom:56px">01 — DISSECT</div>
+            <h3 style="font-family:Anton;font-size:29px;text-transform:uppercase;margin:0 0 12px;color:#2b2b28;font-weight:400">Read the brief like a CD</h3>
+            <p style="font-size:14px;line-height:1.6;color:#55534e;margin:0">Quality score across 8 dimensions, red flags, a reality check on budget vs ambition, and the questions to ask before work starts.</p>
+          </div>
+          <div data-rv=".12" style="background:#FF4D00;border:1.5px solid #FF4D00;border-radius:22px;padding:34px 30px;opacity:0;transform:translateY(34px);transition:transform .2s" class="dchv6">
+            <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;color:#fff;margin-bottom:56px">02 — DIAGNOSE</div>
+            <h3 style="font-family:Anton;font-size:29px;text-transform:uppercase;margin:0 0 12px;color:#fff;font-weight:400">Find the real problem</h3>
+            <p style="font-size:14px;line-height:1.6;color:#ffe9df;margin:0">21 solution categories scored against the brief. Business problem vs communication problem. What the client asked for vs what they actually need.</p>
+          </div>
+          <div data-rv=".24" style="background:#fff;border:1.5px solid #111;border-radius:22px;padding:34px 30px;opacity:0;transform:translateY(34px);transition:transform .2s" class="dchv6">
+            <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;color:#1500FF;margin-bottom:56px">03 — DEVELOP</div>
+            <h3 style="font-family:Anton;font-size:29px;text-transform:uppercase;margin:0 0 12px;color:#2b2b28;font-weight:400">Generate defensible work</h3>
+            <p style="font-size:14px;line-height:1.6;color:#55534e;margin:0">Insights with evidence, 5 territories, 10 scored ideas, identity routes — each backed by real Cannes/WARC/IPA precedents.</p>
+          </div>
+        </div>
+        <div data-rv="0" style="background:#1500FF;border-radius:22px;padding:48px 56px;color:#fff;opacity:0;transform:translateY(34px)">
+          <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;margin-bottom:30px;color:#b9c2ff">✳ EXAMPLE OUTPUTS — 30 SECONDS AFTER PASTING A BRIEF</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+            <div style="background:rgba(255,255,255,.08);border-radius:16px;padding:26px">
+              <div style="font-family:'Space Mono';font-size:10px;letter-spacing:2px;color:#3DFF7E;margin-bottom:12px">BRIEF QUALITY SCORE</div>
+              <div style="font-family:Anton;font-size:44px;line-height:1">51<span style="font-size:16px;color:#b9c2ff">/100</span></div>
+              <p style="font-size:13px;line-height:1.55;color:#dbe4ff;margin:12px 0 0">"Needs a call before work starts. 7 red flags: 'make it go viral', targeting 'everyone', panic timeline…"</p>
+            </div>
+            <div style="background:rgba(255,255,255,.08);border-radius:16px;padding:26px">
+              <div style="font-family:'Space Mono';font-size:10px;letter-spacing:2px;color:#3DFF7E;margin-bottom:12px">SOLUTION DIAGNOSIS</div>
+              <div style="font-family:Anton;font-size:26px;line-height:1.1;text-transform:uppercase">Rebrand › Campaign</div>
+              <p style="font-size:13px;line-height:1.55;color:#dbe4ff;margin:12px 0 0">"This brief asked for advertising, but the strongest signal is Brand Positioning (96). A campaign on a weak foundation rents attention the brand can't keep."</p>
+            </div>
+            <div style="background:rgba(255,255,255,.08);border-radius:16px;padding:26px">
+              <div style="font-family:'Space Mono';font-size:10px;letter-spacing:2px;color:#3DFF7E;margin-bottom:12px">INSIGHT + EVIDENCE</div>
+              <div style="font-size:17px;line-height:1.35;font-weight:700">"People don't fear being broke — they fear being seen to be broke."</div>
+              <p style="font-size:13px;line-height:1.55;color:#dbe4ff;margin:12px 0 0">↗ Evidence: Real Beauty Sketches (Dove, 2013) — Cannes Titanium</p>
+            </div>
+            <div style="background:rgba(255,255,255,.08);border-radius:16px;padding:26px">
+              <div style="font-family:'Space Mono';font-size:10px;letter-spacing:2px;color:#3DFF7E;margin-bottom:12px">CAMPAIGN IDEA</div>
+              <div style="font-family:Anton;font-size:26px;line-height:1.1;text-transform:uppercase">The Proof Stunt — ★8.1</div>
+              <p style="font-size:13px;line-height:1.55;color:#dbe4ff;margin:12px 0 0">"One public, verifiable stunt that proves the brand's core promise." Similar work: Whopper Detour (BK, 2018).</p>
+            </div>
+            <div style="background:rgba(255,255,255,.08);border-radius:16px;padding:26px">
+              <div style="font-family:'Space Mono';font-size:10px;letter-spacing:2px;color:#3DFF7E;margin-bottom:12px">INFLUENCER STRATEGY</div>
+              <div style="font-family:Anton;font-size:26px;line-height:1.1;text-transform:uppercase">50% micro + 30% nano</div>
+              <p style="font-size:13px;line-height:1.55;color:#dbe4ff;margin:12px 0 0">"At this budget, buy trust in volume. One macro post would consume everything and convert nothing."</p>
+            </div>
+            <div style="background:rgba(255,255,255,.08);border-radius:16px;padding:26px">
+              <div style="font-family:'Space Mono';font-size:10px;letter-spacing:2px;color:#3DFF7E;margin-bottom:12px">AGENCY ROOM</div>
+              <div style="font-family:Anton;font-size:26px;line-height:1.1;text-transform:uppercase">CD vs Account Director</div>
+              <p style="font-size:13px;line-height:1.55;color:#dbe4ff;margin:12px 0 0">"CD wants the award route; Account flags feasibility. Resolution: present safe + award side by side."</p>
+            </div>
+          </div>
+        </div>
+        <div data-rv="0" style="background:#fff;border-radius:22px;padding:44px 56px;opacity:0;transform:translateY(34px)">
+          <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;margin-bottom:26px"><span style="color:#FF4D00">✳</span> FOUR WAYS TO RUN AN ANALYSIS</div>
+          <div style="display:flex;flex-direction:column">
+            <div style="display:flex;gap:24px;align-items:baseline;padding:18px 0;border-bottom:1.5px solid #111">
+              <div style="font-family:Anton;font-size:24px;color:#FF4D00;width:44px;flex:none">01</div>
+              <div style="font-weight:700;font-size:17px;width:220px;flex:none">BriefIQ Engine</div>
+              <div style="font-size:14.5px;color:#55534e;line-height:1.55">Built-in and offline. Instant, free, deterministic — the full 28-section output with zero keys.</div>
+            </div>
+            <div style="display:flex;gap:24px;align-items:baseline;padding:18px 0;border-bottom:1.5px solid #111">
+              <div style="font-family:Anton;font-size:24px;color:#1500FF;width:44px;flex:none">02</div>
+              <div style="font-weight:700;font-size:17px;width:220px;flex:none">Single AI model</div>
+              <div style="font-size:14.5px;color:#55534e;line-height:1.55">ChatGPT, Claude or Gemini via your own API key. Same master prompt, live bespoke analysis.</div>
+            </div>
+            <div style="display:flex;gap:24px;align-items:baseline;padding:18px 0;border-bottom:1.5px solid #111">
+              <div style="font-family:Anton;font-size:24px;color:#FF4D00;width:44px;flex:none">03</div>
+              <div style="font-weight:700;font-size:17px;width:220px;flex:none">Compare / Run all</div>
+              <div style="font-size:14.5px;color:#55534e;line-height:1.55">Identical prompt to every configured model in parallel — comparison table plus full outputs per model.</div>
+            </div>
+            <div style="display:flex;gap:24px;align-items:baseline;padding:18px 0">
+              <div style="font-family:Anton;font-size:24px;color:#1500FF;width:44px;flex:none">04</div>
+              <div style="font-weight:700;font-size:17px;width:220px;flex:none">Manual Mode</div>
+              <div style="font-size:14.5px;color:#55534e;line-height:1.55">Copy the master prompt into ANY AI tool, paste the JSON back, and BriefIQ renders it as cards. Zero keys.</div>
+            </div>
+          </div>
+        </div>
+        <div data-rv="0" style="background:#0d0d0d;border-radius:22px;padding:56px;text-align:center;opacity:0;transform:translateY(34px)">
+          <h2 style="font-family:Anton;font-size:44px;text-transform:uppercase;color:#f2efe8;margin:0 0 26px;font-weight:400">See it on your own brief.</h2>
+          <a href="#analyse" data-dc-click="goAnalyse" style="background:#FF4D00;color:#fff;padding:17px 40px;border-radius:100px;font-weight:700;font-size:16px;cursor:pointer;display:inline-block;transition:transform .18s,background .18s" class="dchv7 dcbtn">Check a Brief ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= BRING ANY AI ================= -->
+    <div class="dc-page" data-dcpage="ai" hidden>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="background:#1B4BFF;border-radius:22px;padding:90px 60px;background-image:linear-gradient(rgba(13,13,13,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(13,13,13,.16) 1px,transparent 1px);background-size:58px 58px">
+          <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;color:#fff;animation:rise .7s .05s both">✳ 02 — Model-agnostic by design</div>
+          <h2 style="font-family:Anton;font-size:92px;line-height:.95;text-transform:uppercase;color:#fff;animation:rise .8s .15s both;margin:0;font-weight:400">Bring any AI.<br>Or none.</h2>
+        </div>
+        <div data-rv="0" style="background:#fff;border-radius:22px;padding:44px 56px;opacity:0;transform:translateY(34px)">
+          <p style="font-size:19px;line-height:1.65;color:#33322e;max-width:900px;margin:0 0 28px">One master prompt, many brains. The routing engine sends the same structured analysis request to ChatGPT, Claude or Gemini — run one, compare several, or run them all and watch where they disagree. No keys? The built-in strategy engine works completely offline.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv5">ChatGPT</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv5">Claude</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv5">Gemini</span>
+            <span style="background:#C6FF3D;border:1.5px solid #C6FF3D;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px">No AI at all — offline engine</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div data-rv="0" style="background:#FFB800;border-radius:22px;padding:38px;opacity:0;transform:translateY(34px);transition:transform .2s" class="dchv6">
+            <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;margin-bottom:16px">MULTI-MODEL</div>
+            <div style="font-family:Anton;font-size:30px;text-transform:uppercase;margin-bottom:12px">Compare mode</div>
+            <p style="font-size:14.5px;line-height:1.6;color:#4a3400;margin:0">Send the identical prompt to every connected model simultaneously. The disagreements between models are usually where the interesting strategy hides.</p>
+          </div>
+          <div data-rv=".12" style="background:#0d0d0d;border-radius:22px;padding:38px;color:#fff;opacity:0;transform:translateY(34px);transition:transform .2s" class="dchv6">
+            <div style="font-family: 'Space Mono'; font-size: 11px; letter-spacing: 2px; color: #9B51FF; margin-bottom: 16px">MANUAL MODE</div>
+            <div style="font-family: Anton; font-size: 30px; text-transform: uppercase; margin-bottom: 12px; color: #9B51FF">Copy prompt anywhere</div>
+            <p style="font-size:14.5px;line-height:1.6;color:#c9c9c9;margin:0">"Copy Prompt" builds the polished master prompt for any AI tool on earth. Paste the JSON response back and BriefIQ renders it as cards. Zero keys needed.</p>
+          </div>
+        </div>
+        <div data-rv="0" style="background:#fff;border-radius:22px;padding:44px 56px;opacity:0;transform:translateY(34px)">
+          <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;margin-bottom:10px"><span style="color:#FF4D00">✳</span> MULTI-AGENT</div>
+          <h2 style="font-family:Anton;font-size:44px;text-transform:uppercase;color:#2b2b28;margin:0 0 14px;font-weight:400">The Agency Room</h2>
+          <p style="font-size:16px;line-height:1.6;color:#55534e;max-width:820px;margin:0 0 28px">Ten specialists review your brief independently, then a synthesis shows consensus, productive disagreements, and the blind spots only one of them saw. Works offline or via any connected model.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <span style="background:#1B4BFF;color:#fff;border-radius:100px;padding:10px 20px;font-weight:700;font-size:13.5px">Strategist</span>
+            <span style="background:#FF5219;color:#fff;border-radius:100px;padding:10px 20px;font-weight:700;font-size:13.5px">Creative Director</span>
+            <span style="background:#FFB800;border-radius:100px;padding:10px 20px;font-weight:700;font-size:13.5px">Brand Strategist</span>
+            <span style="background:#00A651;color:#fff;border-radius:100px;padding:10px 20px;font-weight:700;font-size:13.5px">Designer</span>
+            <span style="background:#9B51FF;color:#fff;border-radius:100px;padding:10px 20px;font-weight:700;font-size:13.5px">Packaging</span>
+            <span style="background:#E8262B;color:#fff;border-radius:100px;padding:10px 20px;font-weight:700;font-size:13.5px">Social</span>
+            <span style="background:#1500FF;color:#fff;border-radius:100px;padding:10px 20px;font-weight:700;font-size:13.5px">Influencer</span>
+            <span style="background:#FF4D00;color:#fff;border-radius:100px;padding:10px 20px;font-weight:700;font-size:13.5px">Experiential</span>
+            <span style="background:#0d0d0d;color:#fff;border-radius:100px;padding:10px 20px;font-weight:700;font-size:13.5px">PR</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:10px 20px;font-weight:700;font-size:13.5px">Account Director</span>
+          </div>
+        </div>
+        <div data-rv="0" style="background:#0d0d0d;border-radius:22px;padding:56px;text-align:center;opacity:0;transform:translateY(34px)">
+          <h2 style="font-family:Anton;font-size:44px;text-transform:uppercase;color:#f2efe8;margin:0 0 26px;font-weight:400">Ten opinions. One synthesis.</h2>
+          <a href="#analyse" data-dc-click="goAnalyse" style="background:#FF4D00;color:#fff;padding:17px 40px;border-radius:100px;font-weight:700;font-size:16px;cursor:pointer;display:inline-block;transition:transform .18s,background .18s" class="dchv7 dcbtn">Check a Brief ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= WHO IT'S FOR ================= -->
+    <div class="dc-page" data-dcpage="who" hidden>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="background:#FF5219;border-radius:22px;padding:90px 60px;background-image:linear-gradient(rgba(13,13,13,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(13,13,13,.16) 1px,transparent 1px);background-size:58px 58px">
+          <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;animation:rise .7s .05s both">✳ 03 — Who it's for</div>
+          <h2 style="font-family:Anton;font-size:84px;line-height:.98;text-transform:uppercase;color:#0d0d0d;animation:rise .8s .15s both;margin:0;font-weight:400">Built for the people<br>who get the messy briefs.</h2>
+        </div>
+        <div data-rv="0" style="background:#fff;border-radius:22px;padding:44px 56px;opacity:0;transform:translateY(34px)">
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv8">Agencies</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv9">Freelancers</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv10">Creative Directors</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv11">Strategists</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv12">Designers</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv13">Copywriters</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv14">Social Media Managers</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv15">Community Managers</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv8">Brand Consultants</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv10">Account Managers</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv11">Brand Teams</span>
+            <span style="border:1.5px solid #111;border-radius:100px;padding:12px 26px;font-weight:700;font-size:15px;transition:background .18s,color .18s" class="dchv9">Students entering the industry</span>
+          </div>
+        </div>
+        <div data-rv="0" style="background:#1500FF;color:#f2efe8;border-radius:22px;padding:80px;text-align:center;opacity:0;transform:translateY(34px)">
+          <div style="font-family:Anton;font-size:40px;line-height:1.12;text-transform:uppercase;max-width:940px;margin:0 auto">Every analysis adapts to the market you select. If a recommendation would work identically anywhere else, the engine pushes harder.</div>
+          <p style="font-size:16px;line-height:1.6;color:#dbe4ff;max-width:720px;margin:24px auto 0">M-Pesa rails in Nairobi, Pix in São Paulo, UPI in Mumbai, konbini culture in Tokyo, ASA rules in London. Culture, media habits, influencer rates, budgets and regulatory flags all follow the market pack.</p>
+        </div>
+        <div aria-hidden="true" style="background:#E8262B;border-radius:100px;padding:13px 0;overflow:hidden">
+          <div style="display:inline-flex;width:max-content;white-space:nowrap;font-weight:700;font-size:15px;color:#FFB800;animation:marq 26s linear infinite">
+            <span style="margin:0 18px">15+ Market Packs</span>⚡<span style="margin:0 18px">Nairobi</span>◆<span style="margin:0 18px">Lagos</span>⚡<span style="margin:0 18px">São Paulo</span>◆<span style="margin:0 18px">Mumbai</span>⚡<span style="margin:0 18px">Tokyo</span>◆<span style="margin:0 18px">London</span>⚡<span style="margin:0 18px">New York</span>◆<span style="margin:0 18px">Any market on earth</span>⚡
+            <span style="margin:0 18px">15+ Market Packs</span>⚡<span style="margin:0 18px">Nairobi</span>◆<span style="margin:0 18px">Lagos</span>⚡<span style="margin:0 18px">São Paulo</span>◆<span style="margin:0 18px">Mumbai</span>⚡<span style="margin:0 18px">Tokyo</span>◆<span style="margin:0 18px">London</span>⚡<span style="margin:0 18px">New York</span>◆<span style="margin:0 18px">Any market on earth</span>⚡
+          </div>
+        </div>
+        <div data-rv="0" style="background:#fff;border-radius:22px;padding:44px 56px;opacity:0;transform:translateY(34px)">
+          <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;margin-bottom:26px"><span style="color:#FF4D00">✳</span> 15 MARKET PACKS + REGIONAL FALLBACKS</div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px">
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇰🇪 Kenya</div>
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇳🇬 Nigeria</div>
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇿🇦 South Africa</div>
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇬🇭 Ghana</div>
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇪🇬 Egypt</div>
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇦🇪 UAE</div>
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇮🇳 India</div>
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇮🇩 Indonesia</div>
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇧🇷 Brazil</div>
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇲🇽 Mexico</div>
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇺🇸 USA</div>
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇬🇧 UK</div>
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇩🇪 Germany</div>
+            <div style="border:1.5px solid #111;border-radius:14px;padding:18px;font-weight:700;font-size:15px;transition:background .18s" class="dchv16">🇯🇵 Japan</div>
+            <div style="background:#0d0d0d;color:#fff;border:1.5px solid #0d0d0d;border-radius:14px;padding:18px;font-weight:700;font-size:15px">🌍 Global</div>
+          </div>
+        </div>
+        <div data-rv="0" style="background:#0d0d0d;border-radius:22px;padding:56px;text-align:center;opacity:0;transform:translateY(34px)">
+          <h2 style="font-family:Anton;font-size:44px;text-transform:uppercase;color:#f2efe8;margin:0 0 26px;font-weight:400">Your market. Your brief. Your truth.</h2>
+          <a href="#analyse" data-dc-click="goAnalyse" style="background:#FF4D00;color:#fff;padding:17px 40px;border-radius:100px;font-weight:700;font-size:16px;cursor:pointer;display:inline-block;transition:transform .18s,background .18s" class="dchv7 dcbtn">Check a Brief ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PRICING ================= -->
+    <div class="dc-page" data-dcpage="pricing" hidden>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="background:#00A651;border-radius:22px;padding:90px 60px;background-image:linear-gradient(rgba(13,13,13,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(13,13,13,.16) 1px,transparent 1px);background-size:58px 58px">
+          <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;animation:rise .7s .05s both">✳ 04 — Pricing</div>
+          <h2 style="font-family:Anton;font-size:88px;line-height:.95;text-transform:uppercase;color:#0d0d0d;animation:rise .8s .15s both;margin:0;font-weight:400">Start free.<br>Upgrade when it pays for itself.</h2>
+          <p style="font-size:18px;font-weight:500;color:#002a10;margin:24px 0 0;max-width:560px;animation:rise .8s .3s both">One saved half-day of strategy work covers a year of Pro. That's the maths.</p>
+        </div>
+        <div id="dcPriceGrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:stretch"><div data-rv="0" style="background:#fff;border:1.5px solid #111;border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;position:relative;opacity:0;transform:translateY(34px);transition:transform .2s,box-shadow .2s" class="dchv17"><div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#55534e">Free</div><div style="font-family:Anton;font-size:42px;margin:12px 0 2px">$0<span style="font-size:13px;font-family:'Space Grotesk';font-weight:500;color:#55534e"> /month</span></div><div style="font-size:12.5px;color:#55534e;margin-bottom:4px">Try the whole way of thinking.</div><div style="display:flex;flex-direction:column;margin:12px 0 16px;flex:1"><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>3 full projects per month</div><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Brief analysis + Creative Challenge Mode</div><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Cultural insights + opportunity gaps</div><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Learn From The Best + Why This Idea Fails</div><div style="padding:8px 0;font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Basic references &amp; exports</div></div><div style="font-family:'Space Mono';font-size:8.5px;letter-spacing:1px;text-transform:uppercase;color:#55534e;margin-bottom:14px;line-height:1.6">BEST FOR: Students · junior creatives · freelancers exploring</div><a href="#analyse" style="border:1.5px solid #111;border-radius:100px;padding:12px 0;font-weight:700;font-size:14px;text-align:center;cursor:pointer;transition:background .18s,color .18s;display:block" class="dchv5 dcbtn" data-dc-click="goAnalyse">Start Free</a></div><div data-rv="0" style="background:#1500FF;color:#fff;border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;position:relative;opacity:0;transform:translateY(34px);transition:transform .2s,box-shadow .2s" class="dchv18"><div style="position:absolute;top:-13px;right:18px;background:#FFB800;color:#111;font-family:'Space Mono';font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border-radius:100px;font-weight:700">Most popular</div><div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b9c2ff">Pro</div><div style="font-family:Anton;font-size:42px;margin:12px 0 2px">$20<span style="font-size:13px;font-family:'Space Grotesk';font-weight:500;color:#b9c2ff"> /month</span></div><div style="font-size:12.5px;color:#b9c2ff;margin-bottom:4px">For individual professionals.</div><div style="display:flex;flex-direction:column;margin:12px 0 16px;flex:1"><div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:13px;color:#dbe4ff"><span style="color:#3DFF7E;font-weight:700;margin-right:7px">✓</span>Unlimited projects + project memory</div><div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:13px;color:#dbe4ff"><span style="color:#3DFF7E;font-weight:700;margin-right:7px">✓</span>Advanced analysis &amp; advanced exports</div><div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:13px;color:#dbe4ff"><span style="color:#3DFF7E;font-weight:700;margin-right:7px">✓</span>Production planning + media strategy</div><div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:13px;color:#dbe4ff"><span style="color:#3DFF7E;font-weight:700;margin-right:7px">✓</span>Premium references &amp; inspiration</div><div style="padding:8px 0;font-size:13px;color:#dbe4ff"><span style="color:#3DFF7E;font-weight:700;margin-right:7px">✓</span>Full cultural engine · every output mode</div></div><div style="font-family:'Space Mono';font-size:8.5px;letter-spacing:1px;text-transform:uppercase;color:#b9c2ff;margin-bottom:14px;line-height:1.6">BEST FOR: Freelancers · designers · strategists · CDs · producers</div><a href="#checkout" style="background:#fff;color:#1500FF;border-radius:100px;padding:12px 0;font-weight:700;font-size:14px;text-align:center;cursor:pointer;transition:background .18s,color .18s;display:block" class="dchv19 dcbtn" data-dc-click="goCheckoutPro">Upgrade To Pro</a></div><div data-rv="0" style="background:#fff;border:1.5px solid #111;border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;position:relative;opacity:0;transform:translateY(34px);transition:transform .2s,box-shadow .2s" class="dchv17"><div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#55534e">Team</div><div style="font-family:Anton;font-size:42px;margin:12px 0 2px">$99<span style="font-size:13px;font-family:'Space Grotesk';font-weight:500;color:#55534e"> /month</span></div><div style="font-size:12.5px;color:#55534e;margin-bottom:4px">Small creative teams — up to 10 users.</div><div style="display:flex;flex-direction:column;margin:12px 0 16px;flex:1"><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Everything in Pro</div><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Team workspaces + shared projects</div><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Shared libraries &amp; frameworks</div><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Internal reviews + collaboration</div><div style="padding:8px 0;font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Team analytics</div></div><div style="font-family:'Space Mono';font-size:8.5px;letter-spacing:1px;text-transform:uppercase;color:#55534e;margin-bottom:14px;line-height:1.6">BEST FOR: Creative · marketing · production teams</div><a href="#checkout" style="border:1.5px solid #111;border-radius:100px;padding:12px 0;font-weight:700;font-size:14px;text-align:center;cursor:pointer;transition:background .18s,color .18s;display:block" class="dchv5 dcbtn" data-dc-click="goCheckoutStudio">Start Team Plan</a></div><div data-rv="0" style="background:#fff;border:1.5px solid #111;border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;position:relative;opacity:0;transform:translateY(34px);transition:transform .2s,box-shadow .2s" class="dchv17"><div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#55534e">Agency</div><div style="font-family:Anton;font-size:42px;margin:12px 0 2px">$199<span style="font-size:13px;font-family:'Space Grotesk';font-weight:500;color:#55534e"> /month</span></div><div style="font-size:12.5px;color:#55534e;margin-bottom:4px">Agencies &amp; larger organisations.</div><div style="display:flex;flex-direction:column;margin:12px 0 16px;flex:1"><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Everything in Team — unlimited members</div><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Admin dashboard + feature management</div><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Agency workspaces + knowledge base</div><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Private testing + advanced analytics</div><div style="padding:8px 0;font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Priority support · early access</div></div><div style="font-family:'Space Mono';font-size:8.5px;letter-spacing:1px;text-transform:uppercase;color:#55534e;margin-bottom:14px;line-height:1.6">BEST FOR: Ad &amp; branding agencies · production cos · in-house</div><a href="mailto:smwihaki1@gmail.com?subject=BriefIQ%20Agency%20plan" style="border:1.5px solid #111;border-radius:100px;padding:12px 0;font-weight:700;font-size:14px;text-align:center;cursor:pointer;transition:background .18s,color .18s;display:block" class="dchv5 dcbtn">Contact Sales</a></div><div data-rv="0" style="background:#fff;border:1.5px solid #111;border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;position:relative;opacity:0;transform:translateY(34px);transition:transform .2s,box-shadow .2s" class="dchv17"><div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#55534e">Enterprise</div><div style="font-family:Anton;font-size:42px;margin:12px 0 2px">Custom<span style="font-size:13px;font-family:'Space Grotesk';font-weight:500;color:#55534e"> pricing</span></div><div style="font-size:12.5px;color:#55534e;margin-bottom:4px">Large brands &amp; global networks.</div><div style="display:flex;flex-direction:column;margin:12px 0 16px;flex:1"><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Everything in Agency</div><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Custom integrations + API access</div><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Custom AI workflows &amp; training</div><div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Private hosting + advanced security</div><div style="padding:8px 0;font-size:13px;color:#55534e"><span style="color:#FF4D00;font-weight:700;margin-right:7px">✓</span>Dedicated support</div></div><div style="font-family:'Space Mono';font-size:8.5px;letter-spacing:1px;text-transform:uppercase;color:#55534e;margin-bottom:14px;line-height:1.6">BEST FOR: Large brands · global networks · enterprise teams</div><a href="mailto:smwihaki1@gmail.com?subject=BriefIQ%20Enterprise" style="border:1.5px solid #111;border-radius:100px;padding:12px 0;font-weight:700;font-size:14px;text-align:center;cursor:pointer;transition:background .18s,color .18s;display:block" class="dchv5 dcbtn">Talk To Us</a></div></div>
+        <div data-rv="0" style="background:#fff;border:1.5px solid #111;border-radius:22px;padding:30px 26px;opacity:0;transform:translateY(34px)"><div style="font-family:'Space Mono';font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#FF4D00;margin-bottom:14px">✳ Compare plans</div><div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="border-collapse:collapse;width:100%;min-width:640px"><tr><th style="text-align:left;padding:9px 12px;border-bottom:1.5px solid #111;font-family:Anton;font-size:15px;text-transform:uppercase;letter-spacing:.5px"></th><th style="text-align:center;padding:9px 12px;border-bottom:1.5px solid #111;font-family:Anton;font-size:15px;text-transform:uppercase;letter-spacing:.5px">Free</th><th style="text-align:center;padding:9px 12px;border-bottom:1.5px solid #111;font-family:Anton;font-size:15px;text-transform:uppercase;letter-spacing:.5px">Pro</th><th style="text-align:center;padding:9px 12px;border-bottom:1.5px solid #111;font-family:Anton;font-size:15px;text-transform:uppercase;letter-spacing:.5px">Team</th><th style="text-align:center;padding:9px 12px;border-bottom:1.5px solid #111;font-family:Anton;font-size:15px;text-transform:uppercase;letter-spacing:.5px">Agency</th><th style="text-align:center;padding:9px 12px;border-bottom:1.5px solid #111;font-family:Anton;font-size:15px;text-transform:uppercase;letter-spacing:.5px">Enterprise</th></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Monthly price</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">$0</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">$20</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">$99</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">$199</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">Custom</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Projects per month</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">3</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">Unlimited</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">Unlimited</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">Unlimited</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">Unlimited</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Brief analysis + Challenge Mode</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Cultural Insight Engine</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Opportunity gaps · Learn From The Best</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Project memory</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Advanced exports (decks, briefs, media plans)</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Production planning (P·01–P·19)</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Media strategy (M·01–M·10)</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Team workspaces &amp; shared projects</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Shared libraries · reviews · team analytics</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Users</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">1</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">1</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">Up to 10</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">Unlimited</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">Unlimited</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Admin dashboard + feature management</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Private testing · priority support · early access</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">API · custom integrations · private hosting</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#c9c6bd">—</span></td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px"><span style="color:#00A651;font-weight:700">✓</span></td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:700;white-space:nowrap">Support</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">Community</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">Standard</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">Standard</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">Priority</td><td style="text-align:center;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12.5px">Dedicated</td></tr></table></div></div>
+        <div aria-hidden="true" style="background:#1B4BFF;border-radius:100px;padding:13px 0;overflow:hidden">
+          <div style="display:inline-flex;width:max-content;white-space:nowrap;font-weight:700;font-size:15px;color:#3DFF7E;animation:marq 24s linear infinite">
+            <span style="margin:0 18px">No credit card to start</span>⚡<span style="margin:0 18px">Works offline</span>◆<span style="margin:0 18px">Your keys stay local</span>⚡<span style="margin:0 18px">Cancel anytime</span>◆<span style="margin:0 18px">No credit card to start</span>⚡<span style="margin:0 18px">Works offline</span>◆<span style="margin:0 18px">Your keys stay local</span>⚡<span style="margin:0 18px">Cancel anytime</span>◆
+          </div>
+        </div>
+        <div data-rv="0" style="background:#0d0d0d;border-radius:22px;padding:56px;text-align:center;opacity:0;transform:translateY(34px)">
+          <h2 style="font-family:Anton;font-size:44px;text-transform:uppercase;color:#f2efe8;margin:0 0 26px;font-weight:400">The first three briefs are on us.</h2>
+          <a href="#analyse" data-dc-click="goAnalyse" style="background:#FF4D00;color:#fff;padding:17px 40px;border-radius:100px;font-weight:700;font-size:16px;cursor:pointer;display:inline-block;transition:transform .18s,background .18s" class="dchv7 dcbtn">Check a Brief ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ANALYSE A BRIEF (APP) ================= -->
+    <div class="dc-page" data-dcpage="analyse" hidden>
+      <div data-screen-label="Analyse a Brief" style="display:flex;flex-direction:column;gap:18px">
+        <div style="background:#9B51FF;border-radius:22px;padding:70px 60px;background-image:linear-gradient(rgba(13,13,13,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(13,13,13,.16) 1px,transparent 1px);background-size:58px 58px">
+          <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;animation:rise .7s .05s both">✳ The App — free, 3 briefs a month</div>
+          <h2 style="font-family:Anton;font-size:88px;line-height:.95;text-transform:uppercase;color:#0d0d0d;animation:rise .8s .15s both;margin:0;font-weight:400">Analyse<br>a Brief. <span aria-hidden="true" style="display:inline-block;font-size:52px;color:#f2efe8;animation:spinRing 8s linear infinite;vertical-align:middle;line-height:1">✳</span></h2>
+        </div>
+        <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:stretch">
+          <div style="background:#fff;border-radius:22px;padding:38px;display:flex;flex-direction:column;gap:18px">
+            <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px"><span style="color:#FF4D00">✳</span> YOUR BRIEF</div>
+            <textarea id="dcBrief" placeholder="Paste your client brief here — the messier the better…" style="min-height:240px;border:1.5px solid #111;border-radius:16px;padding:20px;font-size:15px;line-height:1.6;font-family:'Space Grotesk',system-ui,sans-serif;color:#111;background:#fff;resize:vertical;outline:none;width:100%;box-sizing:border-box"></textarea>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="font-family:'Space Mono';font-size:10px;letter-spacing:1.5px;color:#55534e">MARKET</div>
+                <select id="dcMarket" style="border:1.5px solid #111;border-radius:12px;padding:13px 14px;font-size:14px;font-weight:700;font-family:'Space Grotesk',sans-serif;background:#fff;cursor:pointer">
+                  <option value="Global / Multi-market">🌍 Global</option><option value="Kenya">🇰🇪 Kenya</option><option value="Nigeria">🇳🇬 Nigeria</option><option value="United Kingdom">🇬🇧 UK</option><option value="United States">🇺🇸 USA</option><option value="Brazil">🇧🇷 Brazil</option><option value="India">🇮🇳 India</option><option value="Japan">🇯🇵 Japan</option><option value="South Africa">🇿🇦 South Africa</option><option value="Ghana">🇬🇭 Ghana</option><option value="Egypt">🇪🇬 Egypt</option><option value="United Arab Emirates">🇦🇪 UAE</option><option value="Indonesia">🇮🇩 Indonesia</option><option value="Mexico">🇲🇽 Mexico</option><option value="Germany">🇩🇪 Germany</option>
+                </select>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="font-family:'Space Mono';font-size:10px;letter-spacing:1.5px;color:#55534e">MODEL</div>
+                <select id="dcModel" style="border:1.5px solid #111;border-radius:12px;padding:13px 14px;font-size:14px;font-weight:700;font-family:'Space Grotesk',sans-serif;background:#fff;cursor:pointer">
+                  <optgroup label="BriefIQ — no setup">
+                    <option value="local">BriefIQ Engine · offline · free</option>
+                    <option value="briefiq-ai">BriefIQ AI · managed (Pro)</option>
+                  </optgroup>
+                  <optgroup label="Your own API key (BYOK)">
+                    <option value="anthropic">Claude · your key</option>
+                    <option value="openai">ChatGPT · your key</option>
+                    <option value="gemini">Gemini · your key</option>
+                    <option value="all">Compare — every connected model</option>
+                  </optgroup>
+                  <optgroup label="Any AI, manually">
+                    <option value="manual">Manual Mode · copy prompt</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="font-family:'Space Mono';font-size:10px;letter-spacing:1.5px;color:#55534e">OUTPUT</div>
+                <select id="dcOutput" style="border:1.5px solid #111;border-radius:12px;padding:13px 14px;font-size:14px;font-weight:700;font-family:'Space Grotesk',sans-serif;background:#fff;cursor:pointer">
+                  <option value="full">Full analysis (28 sections)</option><option value="insights">Insight generator</option><option value="campaigns">Campaign ideas</option><option value="brand">Brand strategy</option><option value="identity">Brand identity</option><option value="packaging">Packaging</option><option value="social">Social strategy</option><option value="influencer">Influencer strategy</option><option value="pitch">Pitch deck outline</option><option value="budget">Budget &amp; team</option><option value="cases">Case study finder</option>
+                </select>
+              </div>
+            </div>
+            <div id="dcModelNote" style="background:#f0eee9;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.55;color:#55534e;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <span id="dcModelNoteText">Works out of the box — the offline engine needs no key. Prefer your own model? Connect a key.</span>
+              <button type="button" data-dc-click="uiKeys" class="dcbtn" style="border:1.5px solid #111;border-radius:100px;padding:7px 14px;font-weight:700;font-size:12px;cursor:pointer;background:#fff;white-space:nowrap">＋ AI keys</button>
+            </div>
+            <label style="display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;cursor:pointer">
+              <input type="checkbox" id="dcAgent" style="width:18px;height:18px;accent-color:#1500FF">
+              Multi-Agent Mode — 10 specialists review it independently
+            </label>
+            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+              <button type="button" data-dc-click="runAnalysis" style="background:#FF4D00;color:#fff;padding:16px 34px;border-radius:100px;font-weight:700;font-size:16px;cursor:pointer;transition:transform .18s,background .18s;display:inline-block" class="dchv7 dcbtn">Run analysis ↗</button>
+              <button type="button" data-dc-click="loadSample" style="border:1.5px solid #111;padding:15px 30px;border-radius:100px;font-weight:700;font-size:15px;cursor:pointer;transition:background .18s,color .18s;display:inline-block" class="dchv5 dcbtn">Load a sample messy brief</button>
+            </div>
+            <div style="display:flex;gap:18px;flex-wrap:wrap;font-family:'Space Mono';font-size:10px;letter-spacing:1.5px;color:#6b6b64"><button type="button" data-dc-click="uiPrompt" class="dcbtn" style="cursor:pointer;text-decoration:underline">⧉ MASTER PROMPT</button><button type="button" data-dc-click="uiProjects" class="dcbtn" style="cursor:pointer;text-decoration:underline">PROJECTS</button><button type="button" data-dc-click="uiKeys" class="dcbtn" style="cursor:pointer;text-decoration:underline">AI KEYS</button><button type="button" data-dc-click="uiExport" class="dcbtn" style="cursor:pointer;text-decoration:underline">EXPORT</button><button type="button" data-dc-click="uiPdf" class="dcbtn" style="cursor:pointer;text-decoration:underline">⬇ PDF</button></div>
+          </div>
+          <div style="background:#0d0d0d;border-radius:22px;padding:38px;color:#fff;display:flex;flex-direction:column">
+            <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;color:#3DFF7E;margin-bottom:18px">WHAT COMES BACK — 30 SECONDS LATER</div>
+            <div style="display:flex;flex-direction:column;flex:1">
+              <div style="padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px;color:#c9c9c9"><span style="color:#FF4D00;font-weight:700;margin-right:10px">01</span>Brief quality score + red flags</div>
+              <div style="padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px;color:#c9c9c9"><span style="color:#FF4D00;font-weight:700;margin-right:10px">02</span>Solution diagnosis — 21 categories</div>
+              <div style="padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px;color:#c9c9c9"><span style="color:#FF4D00;font-weight:700;margin-right:10px">03</span>Insights with evidence links</div>
+              <div style="padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px;color:#c9c9c9"><span style="color:#FF4D00;font-weight:700;margin-right:10px">04</span>5 strategic territories</div>
+              <div style="padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px;color:#c9c9c9"><span style="color:#FF4D00;font-weight:700;margin-right:10px">05</span>10 scored campaign ideas</div>
+              <div style="padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px;color:#c9c9c9"><span style="color:#FF4D00;font-weight:700;margin-right:10px">06</span>Identity, social &amp; influencer routes</div>
+              <div style="padding:11px 0;font-size:14px;color:#c9c9c9"><span style="color:#FF4D00;font-weight:700;margin-right:10px">07</span>Cannes / WARC / IPA references</div>
+            </div>
+            <div style="font-family:'Space Mono';font-size:10.5px;letter-spacing:1.5px;color:#8a8a83;margin-top:20px">NO KEYS NEEDED · WORKS OFFLINE</div>
+          </div>
+        </div>
+        <div id="dcTeaser" hidden>
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <div style="display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:18px">
+              <div style="background:#1500FF;border-radius:22px;padding:34px;color:#fff;text-align:center;animation:rise .6s both">
+                <div style="font-family:'Space Mono';font-size:10px;letter-spacing:2px;color:#b9c2ff;margin-bottom:14px">BRIEF QUALITY SCORE</div>
+                <div style="font-family:Anton;font-size:96px;line-height:1"><span id="dcScore">0</span><span style="font-size:22px;color:#b9c2ff">/100</span></div>
+                <div id="dcGrade" style="font-family:'Space Mono';font-size:10.5px;letter-spacing:1.5px;color:#3DFF7E;margin-top:10px">NEEDS A CALL BEFORE WORK STARTS</div>
+              </div>
+              <div style="background:#fff;border:1.5px solid #111;border-radius:22px;padding:34px;animation:rise .6s .12s both">
+                <div id="dcFlagsKicker" style="font-family:'Space Mono';font-size:10px;letter-spacing:2px;color:#E8262B;margin-bottom:16px">7 RED FLAGS</div>
+                <div id="dcFlagsList" style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#33322e">
+                  <div>⚑ "Make it go viral"</div>
+                  <div>⚑ Targeting "everyone 18–65"</div>
+                  <div>⚑ Panic timeline — 3 weeks</div>
+                  <div>⚑ Objective stacking (4 goals, 1 budget)</div>
+                  <div>⚑ "Premium like Apple but fun like Duolingo"</div>
+                  <div>⚑ Budget vs ambition gap</div>
+                  <div>⚑ No success metric defined</div>
+                </div>
+              </div>
+              <div style="background:#FF4D00;border-radius:22px;padding:34px;color:#fff;animation:rise .6s .24s both">
+                <div style="font-family:'Space Mono';font-size:10px;letter-spacing:2px;margin-bottom:16px">SOLUTION DIAGNOSIS</div>
+                <h3 id="dcDiagTitle" style="font-family:Anton;font-size:34px;line-height:1.05;text-transform:uppercase;margin:0 0 12px;font-weight:400">Rebrand › Campaign</h3>
+                <p id="dcDiagBody" style="font-size:14px;line-height:1.6;color:#ffe9df;margin:0">This brief asked for advertising, but the strongest signal is Brand Positioning (96). A campaign on a weak foundation rents attention the brand can't keep.</p>
+              </div>
+            </div>
+            <div id="dcUpsell" style="background:#0d0d0d;border-radius:22px;padding:44px 56px;display:flex;justify-content:space-between;align-items:center;gap:24px;animation:rise .6s .36s both">
+              <h3 style="font-family:Anton;font-size:34px;text-transform:uppercase;color:#f2efe8;margin:0;font-weight:400">That was the check. Pro turns it into the full battle plan.</h3>
+              <a href="#checkout" data-dc-click="goCheckoutPro" style="background:#FF4D00;color:#fff;padding:17px 42px;border-radius:100px;font-weight:700;font-size:16px;cursor:pointer;flex:none;transition:transform .18s,background .18s;display:inline-block" class="dchv7 dcbtn">Go Pro — $20/month ↗</a>
+            </div>
+            <div id="results" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= LOGIN ================= -->
+    <div class="dc-page" data-dcpage="login" hidden>
+      <div data-screen-label="Login" style="background:#1500FF;border-radius:22px;padding:80px 40px;min-height:calc(100vh - 50px);box-sizing:border-box;display:flex;align-items:center;justify-content:center;background-image:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px);background-size:58px 58px">
+        <div style="background:#fff;border-radius:26px;padding:46px 44px;width:440px;max-width:100%;animation:rise .7s .1s both">
+          <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;margin-bottom:12px"><span style="color:#FF4D00">✳</span> ACCOUNT</div>
+          <h2 style="font-family:Anton;font-size:44px;text-transform:uppercase;color:#2b2b28;margin:0 0 10px;font-weight:400">Welcome back.</h2>
+          <p style="font-size:14.5px;line-height:1.55;color:#55534e;margin:0 0 28px">Your projects, keys and market packs — wherever you sign in.</p>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <button type="button" data-dc-click="login-google" style="display:flex;align-items:center;justify-content:center;gap:12px;border:1.5px solid #111;border-radius:100px;padding:14px 0;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,box-shadow .15s;background:#fff;width:100%" class="dchv20 dcbtn">
+              <svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.7 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.4 17.7 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"></path><path fill="#FBBC05" d="M10.4 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6.1z"></path><path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.5-5.8c-2.1 1.4-4.7 2.2-7.7 2.2-6.3 0-11.7-3.9-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"></path></svg>
+              Continue with Google
+            </button>
+            <button type="button" data-dc-click="login-apple" style="display:flex;align-items:center;justify-content:center;gap:12px;background:#0d0d0d;color:#fff;border-radius:100px;padding:15.5px 0;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,box-shadow .15s;width:100%" class="dchv21 dcbtn">
+              <svg aria-hidden="true" focusable="false" width="17" height="19" viewBox="0 0 384 512"><path fill="#fff" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"></path></svg>
+              Continue with Apple
+            </button>
+            <button type="button" data-dc-click="login-sso" style="display:flex;align-items:center;justify-content:center;gap:12px;border:1.5px solid #111;border-radius:100px;padding:14px 0;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,box-shadow .15s;background:#fff;width:100%" class="dchv20 dcbtn">
+              <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="2"></rect><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path></svg>
+              Continue with work account (SSO)
+            </button>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;margin:24px 0">
+            <div style="flex:1;height:1.5px;background:rgba(0,0,0,.12)"></div>
+            <div style="font-family:'Space Mono';font-size:10.5px;letter-spacing:2px;color:#6b6b64">OR</div>
+            <div style="flex:1;height:1.5px;background:rgba(0,0,0,.12)"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <input type="email" id="dcLoginEmail" placeholder="you@agency.com" style="border:1.5px solid #111;border-radius:100px;padding:15px 22px;font-size:15px;font-family:'Space Grotesk',sans-serif;outline:none;width:100%;box-sizing:border-box">
+            <button type="button" data-dc-click="login-email" style="background:#FF4D00;color:#fff;border-radius:100px;padding:15px 0;font-weight:700;font-size:15px;text-align:center;cursor:pointer;transition:transform .15s,background .18s;width:100%" class="dchv22 dcbtn">Continue with email ↗</button>
+          </div>
+          <p style="font-size:13px;color:#6b6b64;text-align:center;margin:22px 0 0">No account? <a href="#analyse" data-dc-click="goAnalyse" style="font-weight:700;color:#111;text-decoration:underline;cursor:pointer" class="dcbtn">Start free</a> — 3 analyses a month, no card.</p>
+          <p style="font-size:11px;color:#8a877e;text-align:center;margin:12px 0 0">By continuing you agree to our <a href="terms.html" style="color:#1500FF">Terms</a> &amp; <a href="privacy.html" style="color:#1500FF">Privacy Policy</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CHECKOUT ================= -->
+    <div class="dc-page" data-dcpage="checkout" hidden>
+      <div data-screen-label="Checkout" style="display:flex;flex-direction:column;gap:18px">
+        <div style="background:#0d0d0d;border-radius:22px;padding:64px 60px;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:58px 58px">
+          <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;color:#3DFF7E;animation:rise .7s .05s both">✳ Checkout — secure</div>
+          <h2 style="font-family:Anton;font-size:76px;line-height:.98;text-transform:uppercase;color:#f2efe8;animation:rise .8s .15s both;margin:0;font-weight:400">You're one step<br>from the truth.</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <button type="button" data-dc-click="pickPro" data-dcring="plan-pro" aria-pressed="true" style="background:#1500FF;border-radius:22px;padding:30px;color:#fff;cursor:pointer;position:relative;transition:transform .18s;box-shadow:none;width:100%;box-sizing:border-box" class="dchv23 dcbtn">
+              <span style="display:block;position:absolute;top:-12px;right:22px;background:#FFB800;color:#111;font-family:'Space Mono';font-size:9.5px;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:100px;font-weight:700">Most popular</span>
+              <span style="display:flex;justify-content:space-between;align-items:baseline">
+                <span style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;color:#b9c2ff">PRO</span>
+                <span style="font-family:Anton;font-size:40px">$20<span style="font-size:14px;font-family:'Space Grotesk';color:#b9c2ff">/month</span></span>
+              </span>
+              <span style="display:block;font-size:13.5px;line-height:1.55;color:#dbe4ff;margin:12px 0 0;text-align:left">Unlimited projects · project memory · advanced exports (decks, briefs, media plans) · production tools · premium references · your own AI keys.</span>
+            </button>
+            <button type="button" data-dc-click="pickStudio" data-dcring="plan-studio" aria-pressed="false" style="background:#fff;border:1.5px solid #111;border-radius:22px;padding:30px;cursor:pointer;transition:transform .18s;box-shadow:none;width:100%;box-sizing:border-box" class="dchv23 dcbtn">
+              <span style="display:flex;justify-content:space-between;align-items:baseline">
+                <span style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;color:#55534e">TEAM</span>
+                <span style="font-family:Anton;font-size:40px">$99<span style="font-size:14px;font-family:'Space Grotesk';color:#55534e">/month</span></span>
+              </span>
+              <span style="display:block;font-size:13.5px;line-height:1.55;color:#55534e;margin:12px 0 0;text-align:left">Everything in Pro · up to 10 users · team workspaces &amp; shared projects · shared libraries &amp; frameworks · internal reviews · team analytics. Agency $199 &amp; Enterprise: contact sales.</span>
+            </button>
+          <button type="button" data-dc-click="pickAgency" data-dcring="plan-agency" aria-pressed="false" style="background:#fff;border:1.5px solid #111;border-radius:22px;padding:26px 32px;cursor:pointer;transition:box-shadow .15s;width:100%;box-sizing:border-box" class="dcbtn">
+            <span style="display:flex;justify-content:space-between;align-items:baseline">
+              <span style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#55534e">Agency</span>
+              <span style="font-family:Anton;font-size:40px">$199<span style="font-size:14px;font-family:'Space Grotesk';color:#55534e">/month</span></span>
+            </span>
+            <span style="display:block;font-size:13.5px;line-height:1.55;color:#55534e;margin:12px 0 0;text-align:left">Everything in Team · unlimited members · admin dashboard &amp; feature management · agency workspaces &amp; knowledge base · private testing · priority support · early access.</span>
+          </button>
+          <div style="font-family:'Space Mono';font-size:9.5px;letter-spacing:1.5px;color:#6c6a62;text-transform:uppercase">Enterprise — custom pricing, integrations, API, private hosting · <a href="mailto:smwihaki1@gmail.com?subject=BriefIQ%20Enterprise" style="color:#1500FF">talk to us</a></div>
+            <div style="background:#FFB800;border-radius:16px;padding:20px 24px;font-weight:500;font-size:14px;line-height:1.5">✳ One saved half-day of strategy work covers a year of Pro. That's the maths.</div>
+          </div>
+          <div style="background:#fff;border-radius:22px;padding:38px;display:flex;flex-direction:column;gap:14px">
+            <div style="font-family:'Space Mono';font-size:11px;letter-spacing:2px;margin-bottom:6px"><span style="color:#FF4D00">✳</span> <span id="dcPlanName">PRO</span> — BILLING NOT LIVE YET</div>
+            <p style="font-size:13.5px;line-height:1.55;color:#55534e;margin:0">Paid plans aren't connected to billing yet — nothing to pay, nothing to enter. Start on Free right now, or leave your email and we'll tell you the day paid plans go live.</p>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="font-family:'Space Mono';font-size:10px;letter-spacing:1.5px;color:#55534e">EMAIL</div>
+              <input type="email" id="dcPayEmail" placeholder="you@agency.com" style="border:1.5px solid #111;border-radius:12px;padding:14px 16px;font-size:15px;font-family:'Space Grotesk',sans-serif;outline:none;width:100%;box-sizing:border-box">
+            </div>
+            <button type="button" data-dc-click="joinWaitlist" style="background:#111;color:#fff;border:none;border-radius:100px;padding:15px 0;font-weight:700;font-size:14px;text-align:center;cursor:pointer;transition:transform .18s,background .18s;font-family:inherit" class="dchv7">Get notified when it launches</button>
+            <button type="button" data-dc-click="goAnalyse" style="background:#FF4D00;color:#fff;border:none;border-radius:100px;padding:17px 0;font-weight:700;font-size:16px;text-align:center;cursor:pointer;transition:transform .18s,background .18s;font-family:inherit" class="dchv7">Start free — no card needed ↗</button>
+            <div style="font-family:'Space Mono';font-size:10px;letter-spacing:1.5px;color:#6b6b64;text-align:center">FREE PLAN LIVE NOW · YOUR KEYS STAY LOCAL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<!-- ============================================================
+     COMPATIBILITY LAYER — hidden. The full Studio input set that
+     app.js + the engine stack read/write. The visible design page
+     copies its fields here, then triggers btnAnalyse. Nothing in
+     this block ever paints (display:none via design-page.css).
+     ============================================================ -->
+<div id="compatLayer" aria-hidden="true">
+  <div class="topbtns">
+    <button class="btn" id="btnProjects">Projects</button>
+    <button class="btn" id="btnSettings">AI Settings</button>
+    <button class="btn" id="btnBrand">Brand</button>
+    <button class="btn primary" id="btnNew">New Brief</button>
+  </div>
+  <!-- INPUT PANEL -->
+    <div class="panel" id="inputPanel">
+      <div class="panel-head"><h2>The Brief</h2><p>Paste it exactly as the client sent it. Mess and all.</p></div>
+      <div class="panel-body">
+        <div class="fld"><label for="briefText">Client brief *</label>
+          <textarea id="briefText" placeholder="Paste the client brief here…"></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+            <label for="briefFile" style="cursor:pointer;color:var(--lime-dim);margin:0;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:12px">⇧ Upload or drag in a PDF, DOCX or TXT</label>
+            <input type="file" id="briefFile" accept=".pdf,.docx,.txt,.md,.doc" style="display:none">
+            <span id="fileName" style="font-family:var(--mono);font-size:10px;color:var(--mute)"></span>
+          </div>
+        </div>
+        <div class="fld"><label>What is your role on this project?</label>
+          <select id="fRole">
+            <option value="">Not specified — general analysis</option>
+            <option>Creative Director</option><option>Art Director</option><option>Designer</option>
+            <option>Strategist</option><option>Account Manager</option><option>Copywriter</option>
+            <option>Social Media Manager</option><option>Community Manager</option>
+            <option>Influencer Marketing Manager</option><option>PR Manager</option>
+            <option>Photographer</option><option>Videographer</option><option>Motion Designer</option>
+            <option>Packaging Designer</option><option>Brand Designer</option><option>UX/UI Designer</option>
+            <option>Experiential Designer</option><option>Production Manager</option>
+            <option>Client Service Lead</option><option>Marketing Manager</option>
+            <option>Founder / Business Owner</option><option>Other (custom role)</option>
+          </select>
+          <input type="text" id="fRoleCustom" placeholder="Type your role, e.g. Cultural Consultant" style="display:none;margin-top:8px">
+        </div>
+        <div class="two">
+          <div class="fld"><label>Output type</label>
+            <select id="fMode">
+              <option value="full">Full Creative Analysis</option><option value="insights">Insight Generator</option>
+              <option value="campaigns">Campaign Idea Generator</option><option value="brand">Brand Strategy</option>
+              <option value="identity">Brand Identity Direction</option><option value="packaging">Packaging Direction</option>
+              <option value="social">Social Media Strategy</option><option value="influencer">Influencer Strategy</option>
+              <option value="pitch">Pitch Deck Outline</option><option value="budget">Budget &amp; Team Estimate</option>
+              <option value="cases">Case Study Finder</option>
+            </select>
+          </div>
+          <div class="fld"><label>AI model</label>
+            <select id="fModel">
+              <option value="local">BriefIQ Engine (offline)</option>
+              <option value="briefiq-ai">BriefIQ AI (managed)</option>
+              <option value="openai">ChatGPT (OpenAI)</option>
+              <option value="anthropic">Claude (Anthropic)</option>
+              <option value="gemini">Gemini (Google)</option>
+              <option value="manual">Manual Mode (copy prompt)</option>
+              <option value="compare">⇄ Compare configured models</option>
+              <option value="all">⚡ Run all models</option>
+            </select>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:9px;cursor:pointer;margin:2px 2px 14px;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:13px;color:var(--bone-dim)">
+          <input type="checkbox" id="agentMode" style="accent-color:var(--lime);width:15px;height:15px;flex-shrink:0">
+          Multi-Agent Mode — 10 specialists review the brief (agency room)
+        </label>
+        <div class="two">
+          <div class="fld"><label>Client name</label><input type="text" id="fClient" placeholder="e.g. Safari Bank"></div>
+          <div class="fld"><label>Brand / product</label><input type="text" id="fBrand" placeholder="e.g. Chapaa App"></div>
+        </div>
+        <div class="two">
+          <div class="fld"><label>Industry</label>
+            <select id="fIndustry"><option value="">Auto-detect</option>
+              <option>Fintech / Banking</option><option>Telco / Tech</option><option>FMCG / Food &amp; Beverage</option>
+              <option>Alcohol</option><option>Fashion / Beauty</option><option>Health / Pharma</option>
+              <option>NGO / Public sector</option><option>Betting / Gaming</option><option>Retail / E-commerce</option>
+              <option>Automotive / Mobility</option><option>Agriculture</option><option>Education</option>
+              <option>Media / Entertainment</option><option>Real Estate</option><option>Energy</option><option>Other</option>
+            </select>
+          </div>
+          <div class="fld"><label>Country / market</label>
+            <select id="fCountry">
+              <option>Global / Multi-market</option>
+              <option>Kenya</option><option>Nigeria</option><option>South Africa</option><option>Ghana</option><option>Egypt</option>
+              <option>United Arab Emirates</option><option>India</option><option>Indonesia</option>
+              <option>Brazil</option><option>Mexico</option><option>United States</option>
+              <option>United Kingdom</option><option>Germany</option><option>Japan</option>
+              <option value="Other">Other (use region below)</option>
+            </select>
+          </div>
+        </div>
+        <div class="two">
+          <div class="fld"><label>Region</label>
+            <select id="fRegion">
+              <option>Global</option><option>Africa</option><option>Middle East</option><option>South Asia</option>
+              <option>Southeast Asia</option><option>East Asia</option><option>Europe</option>
+              <option>North America</option><option>Latin America</option><option>Oceania</option>
+            </select>
+          </div>
+          <div class="fld"><label>Custom market name</label><input type="text" id="fMarketCustom" placeholder="If Other — e.g. Morocco"></div>
+        </div>
+        <div class="optional-toggle" id="optToggle"><span class="chev">▶</span> More fields — audience, budget, deadline, channels…</div>
+        <div class="optional-fields" id="optFields">
+          <div class="fld"><label>Target audience</label><input type="text" id="fAudience" placeholder="e.g. Urban Gen Z, 18–25, Nairobi"></div>
+          <div class="fld"><label>Campaign objective</label>
+            <select id="fObjective"><option value="">Auto-detect</option>
+              <option>Launch — new product / brand</option><option>Awareness — get known</option>
+              <option>Sales / conversion — move product</option><option>Repositioning — change perception</option>
+              <option>Engagement / community</option><option>Retention / loyalty</option>
+              <option>Behaviour change / social impact</option><option>Recruitment / acquisition</option>
+            </select>
+          </div>
+          <div class="two">
+            <div class="fld"><label>Budget level</label>
+              <select id="fBudget"><option value="">Not specified</option>
+                <option value="micro">Micro — scrappy / organic-led</option>
+                <option value="small">Small — single channel done well</option>
+                <option value="medium">Medium — full campaign</option>
+                <option value="large">Large — multi-channel + production</option>
+                <option value="major">Major — flagship / national</option>
+              </select>
+            </div>
+            <div class="fld"><label>Deadline</label><input type="date" id="fDeadline"></div>
+          </div>
+          <div class="two">
+            <div class="fld"><label>Brand maturity</label>
+              <select id="fMaturity"><option value="">Not specified</option>
+                <option>New / pre-launch</option><option>Challenger</option><option>Established</option><option>Category leader</option>
+              </select>
+            </div>
+            <div class="fld"><label>Audience type</label>
+              <select id="fAudType"><option value="">Not specified</option>
+                <option>Mass consumer</option><option>Youth / Gen Z</option><option>Premium / affluent</option>
+                <option>Parents / family</option><option>B2B / professional</option><option>SME owners</option>
+                <option>Public / community</option>
+              </select>
+            </div>
+          </div>
+          <div class="two">
+            <div class="fld"><label>Preferred language</label><input type="text" id="fLanguage" placeholder="e.g. English + Swahili, Spanish…"></div>
+            <div class="fld"><label>Cultural context</label><input type="text" id="fCulture" placeholder="Anything we must respect or reflect"></div>
+          </div>
+          <div class="fld"><label>Deliverables required</label><input type="text" id="fDeliverables" placeholder="e.g. TVC, social, OOH, radio, activation"></div>
+          <div class="two">
+            <div class="fld"><label>Tone of campaign</label>
+              <select id="fTone"><option value="">Open</option>
+                <option>Bold / provocative</option><option>Witty / humorous</option><option>Warm / human</option>
+                <option>Premium / aspirational</option><option>Youthful / street</option><option>Serious / trustworthy</option>
+              </select>
+            </div>
+            <div class="fld"><label>Media channels</label><input type="text" id="fChannels" placeholder="e.g. TikTok, radio, OOH, WhatsApp"></div>
+          </div>
+        </div>
+        <button class="analyse-btn" id="btnAnalyse">Analyse Brief</button>
+        <button class="btn" id="btnCopyPrompt" style="width:100%;margin-top:10px;border-radius:12px;padding:12px">⧉ Copy Prompt — use in any AI tool</button>
+        <span class="sample-link" id="btnSample">No brief handy? Load a sample messy brief</span>
+        <div class="ai-note" id="aiNote"></div>
+      </div>
+    </div>
+
+    
+  <div class="empty-state" id="emptyState">
+        <img class="empty-art" src="assets/character.svg" alt="" loading="lazy" decoding="async">
+        <div class="big">Your strategic breakdown lands here.</div>
+        Paste a brief, hit <b>Analyse</b>, and get a full strategic breakdown — solution diagnosis, branding, identity, packaging, social, influencer tiers, award-ready ideas, plus <b>References, Inspiration &amp; Learning</b>: what's been done before, what worked, the opportunity gap, and the case studies to learn from.
+      </div>
+</div>
+
+<!-- modals -->
+<div class="modal-bg" id="projModal"><div class="modal">
+  <h3>Saved projects</h3><div class="sub">Stored locally in this browser. Click to reopen.</div>
+  <div id="projList"></div>
+  <div style="margin-top:18px;text-align:right"><button class="btn small" onclick="closeModals()">Close</button></div>
+</div></div>
+
+<div class="modal-bg" id="setModal"><div class="modal">
+  <h3>AI Settings — how BriefIQ thinks</h3>
+  <div class="sub">BriefIQ works immediately with no key at all. Choose how the analysis is generated:</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+    <div style="border:1.5px solid var(--line,#e0dccf);border-radius:12px;padding:13px 14px">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:5px">Use BriefIQ AI</div>
+      <div style="font-size:12px;line-height:1.5;color:var(--mute,#8a877e)">Included in your subscription · no setup · managed by BriefIQ. (Offline engine is free and always on.)</div>
+    </div>
+    <div style="border:1.5px solid var(--line,#e0dccf);border-radius:12px;padding:13px 14px">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:5px">Connect your own key <span style="font-family:var(--mono);font-size:9px;color:var(--orange,#c47a00)">· ADVANCED</span></div>
+      <div style="font-size:12px;line-height:1.5;color:var(--mute,#8a877e)">Uses your provider account &amp; billing · your preferred model · may allow larger analyses. Optional.</div>
+    </div>
+  </div>
+  <div class="sub" style="margin-bottom:10px">Your keys (add, replace or remove any time):</div>
+  <div class="fld"><label id="lblAnthropic">Anthropic — Claude <span class="keyStatus" data-p="anthropic"></span></label>
+    <div style="display:flex;gap:8px"><input type="password" id="keyAnthropic" placeholder="sk-ant-…  (console.anthropic.com)" style="flex:1" autocomplete="off"><button class="btn small keyRemove" data-p="anthropic" type="button">Remove</button></div></div>
+  <div class="fld"><label id="lblOpenai">OpenAI — ChatGPT <span class="keyStatus" data-p="openai"></span></label>
+    <div style="display:flex;gap:8px"><input type="password" id="keyOpenai" placeholder="sk-…  (platform.openai.com/api-keys)" style="flex:1" autocomplete="off"><button class="btn small keyRemove" data-p="openai" type="button">Remove</button></div></div>
+  <div class="fld"><label id="lblGemini">Google — Gemini <span class="keyStatus" data-p="gemini"></span></label>
+    <div style="display:flex;gap:8px"><input type="password" id="keyGemini" placeholder="AIza…  (aistudio.google.com/apikey)" style="flex:1" autocomplete="off"><button class="btn small keyRemove" data-p="gemini" type="button">Remove</button></div></div>
+  <div style="font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.5px;color:#8a6200;margin-top:10px;line-height:1.5">🔒 Keys are stored only in this browser (localStorage), used only to call that provider directly, and never sent to a BriefIQ server or logged. Remove wipes a key from this browser immediately. Don't save keys on a shared or public machine.</div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
+    <button class="btn small" onclick="closeModals()">Cancel</button>
+    <button class="btn small primary" id="btnSaveKey">Save keys</button>
+  </div>
+</div></div>
+
+<div class="modal-bg" id="promptModal"><div class="modal" style="max-width:720px">
+  <h3>Master Prompt — Manual Mode</h3>
+  <div class="sub">Copy this into ChatGPT, Claude, Gemini, Perplexity or any AI tool. Then paste the model's JSON response below to render it as cards.</div>
+  <textarea id="promptText" style="min-height:220px;font-family:var(--mono);font-size:11.5px" readonly></textarea>
+  <div style="display:flex;gap:10px;margin:10px 0 18px">
+    <button class="btn small primary" id="btnCopyPromptModal">⧉ Copy Prompt</button>
+    <span style="font-family:var(--mono);font-size:10px;color:var(--mute);align-self:center" id="promptMeta"></span>
+  </div>
+  <div class="fld"><label>Paste the AI's response here (JSON)</label>
+    <textarea id="pasteBack" style="min-height:120px;font-family:var(--mono);font-size:11.5px" placeholder='{"diagnosis":{…}, …}'></textarea>
+  </div>
+  <div style="display:flex;gap:10px;justify-content:flex-end">
+    <button class="btn small" onclick="closeModals()">Close</button>
+    <button class="btn small primary" id="btnRenderPaste">Render response →</button>
+  </div>
+</div></div>
+
+<div class="modal-bg" id="brandModal"><div class="modal" style="max-width:640px">
+  <h3>Brand Settings</h3>
+  <div class="sub">White-label the whole app — name, look and copy. Nothing is hard-coded; defaults live in <b>js/brand-config.js</b>, your edits here override them (stored in this browser).</div>
+  <div class="fld"><label>Try a positioning (fills name + tagline)</label><select id="bPick"><option value="">— pick from 20 options —</option></select></div>
+  <div class="two">
+    <div class="fld"><label>App name</label><input type="text" id="bName"></div>
+    <div class="fld"><label>Logo text (| = accent split)</label><input type="text" id="bLogo"></div>
+  </div>
+  <div class="fld"><label>Tagline</label><input type="text" id="bTagline"></div>
+  <div class="two">
+    <div class="fld"><label>Brand accent colour</label><input type="color" id="bAccent" style="height:44px;padding:4px"></div>
+    <div class="fld"><label>Button colour (light mode)</label><input type="color" id="bButton" style="height:44px;padding:4px"></div>
+  </div>
+  <div class="fld"><label>Font style</label>
+    <select id="bFont"><option value="poster">Poster (Anton + Space Grotesk) — website design</option><option value="editorial">Editorial (Fraunces + Space Grotesk)</option><option value="modern">Modern (all Space Grotesk)</option><option value="classic">Classic (Georgia + system)</option></select>
+  </div>
+  <div class="fld"><label>Homepage headline (| = accented second line)</label><input type="text" id="bHero"></div>
+  <div class="fld"><label>Homepage subtitle</label><textarea id="bHeroSub" style="min-height:70px"></textarea></div>
+  <div class="fld"><label>Pricing copy</label><input type="text" id="bPricing"></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
+    <button class="btn small" id="btnBrandReset">Reset to defaults</button>
+    <button class="btn small" onclick="closeModals()">Cancel</button>
+    <button class="btn small primary" id="btnBrandSave">Save</button>
+  </div>
+</div></div>
+
+
+<div class="toast" id="toast">Done</div>
+
+
+<script src="js/backend.js?v=20260712"></script>
+<script src="js/doodle-trail.js?v=20260712"></script>
+<script src="js/owner.js?v=20260712"></script>
+<script src="js/brand-config.js?v=20260712"></script>
+<script src="js/markets.js?v=20260712"></script>
+<script src="js/intel.js?v=20260712"></script>
+<script src="js/roles.js?v=20260712"></script>
+<script src="js/frameworks.js?v=20260712"></script>
+<script src="js/engine-local.js?v=20260712"></script>
+<script src="js/inspiration.js?v=20260712"></script>
+<script src="js/prompt-builder.js?v=20260712"></script>
+<script src="js/ai/connector-openai.js?v=20260712"></script>
+<script src="js/ai/connector-anthropic.js?v=20260712"></script>
+<script src="js/ai/connector-gemini.js?v=20260712"></script>
+<script src="js/ai/router.js?v=20260712"></script>
+<script src="js/agents.js?v=20260712"></script>
+<script src="js/production.js?v=20260712"></script>
+<script src="js/sparring.js?v=20260712"></script>
+<script src="js/cultural.js?v=20260712"></script>
+<script src="js/universal.js?v=20260712"></script>
+<script src="js/media.js?v=20260712"></script>
+<script src="js/exporter.js?v=20260712"></script>
+<script src="js/app.js?v=20260712"></script>
+<script src="js/founder-lab.js?v=20260712"></script>
+<script src="js/site-runtime.js?v=20260712"></script>
+<script src="js/demo.js?v=20260712"></script>
+</body>
+</html>
